@@ -23,6 +23,7 @@
 - Общая политика игр UNIMIX STUDIO (для новых/неопубликованных игр без своей политики): `https://haenphi.com/unimix-studio/privacy-policy/`
 - Winter Horse Simulator (`winter.horse.simulator.free.sim.games.kids`) Privacy Policy: `https://haenphi.com/winter-horse-simulator/privacy-policy/`
 - Deer Simulator Christmas (`xmas.deer.christmas.simulator.family.happynewyear.santa`) Privacy Policy: `https://haenphi.com/deer-simulator-christmas/privacy-policy/`
+- Wolf vs Tiger Simulator (`unimix.studio.wolf.vs.tiger.simulator.wild.animals`) Privacy Policy: `https://haenphi.com/wolf-vs-tiger-simulator/privacy-policy/`
 - app-ads.txt: `https://mikhaisuvorovkz.github.io/app-ads.txt`
 - Google Play: `https://play.google.com/store/apps/details?id=magic.horse.simulator.free.sim.games.kids`
 
