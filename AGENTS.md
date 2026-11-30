@@ -21,6 +21,7 @@
 - Cyberbeat Privacy Policy: `https://mikhaisuvorovkz.github.io/cyberbeat/privacy-policy/`
 - Skymane: Horse & Pegasus Sim (бывший Forest Horse Simulator) Privacy Policy: `https://mikhaisuvorovkz.github.io/skymane/privacy-policy/`
 - Общая политика игр UNIMIX STUDIO (для новых/неопубликованных игр без своей политики): `https://haenphi.com/unimix-studio/privacy-policy/`
+- Winter Horse Simulator (`winter.horse.simulator.free.sim.games.kids`) Privacy Policy: `https://haenphi.com/winter-horse-simulator/privacy-policy/`
 - app-ads.txt: `https://mikhaisuvorovkz.github.io/app-ads.txt`
 - Google Play: `https://play.google.com/store/apps/details?id=magic.horse.simulator.free.sim.games.kids`
 
