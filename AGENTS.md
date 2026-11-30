@@ -25,6 +25,7 @@
 - Deer Simulator Christmas (`xmas.deer.christmas.simulator.family.happynewyear.santa`) Privacy Policy: `https://haenphi.com/deer-simulator-christmas/privacy-policy/`
 - Wolf vs Tiger Simulator (`unimix.studio.wolf.vs.tiger.simulator.wild.animals`) Privacy Policy: `https://haenphi.com/wolf-vs-tiger-simulator/privacy-policy/`
 - Unicorn Simulator Family (`com.free.simulator.game.unicorn.family.sim.magic.horse.world.adventure`) Privacy Policy: `https://haenphi.com/unicorn-simulator-family/privacy-policy/`
+- Unicorn Christmas Simulator (`xmas.unicorn.christmas.simulator.family.happynewyear.santa`) Privacy Policy: `https://haenphi.com/unicorn-christmas-simulator/privacy-policy/`
 - app-ads.txt: `https://mikhaisuvorovkz.github.io/app-ads.txt`
 - Google Play: `https://play.google.com/store/apps/details?id=magic.horse.simulator.free.sim.games.kids`
 
