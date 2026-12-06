@@ -3,7 +3,11 @@
   'use strict';
   var HP = window.HP || {};
   var UI = HP.i18n.ui, LANGS = HP.i18n.langs, CODES = LANGS.map(function (l) { return l[0]; });
-  var SITE = HP.site || {};
+  var BASE_UI = JSON.parse(JSON.stringify(UI));
+  var BASE_SITE = HP.site || {};
+  var SITE = {};
+  var SET = null; /* settings published in the admin («Сайт»), see applySettings */
+  try { SET = JSON.parse(localStorage.getItem('hp-set') || 'null'); } catch (e) {}
   var catalog = HP.catalog || { games: [] };
   var lang = pickLang();
   var app = document.getElementById('app');
@@ -18,6 +22,10 @@
     link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
     mail: 'M4 4h16v16H4zM4 6l8 7 8-7',
     back: 'M19 12H5M12 19l-7-7 7-7',
+    instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
+    discord: 'M8 7.5c2.6-1 5.4-1 8 0M7.5 16.5c3 1.4 6 1.4 9 0M8.5 7 6.5 6C4.6 9 3.8 12.2 4.2 16.6L7.5 18l1-1.8M15.5 7l2-1c1.9 3 2.7 6.2 2.3 10.6L16.5 18l-1-1.8M9.5 12.5h.01M14.5 12.5h.01',
+    vk: 'M3 7h3c.5 3 2 5.5 4 6V7h3v4c1.5-.3 3-2 3.5-4h3c-.5 2.5-2 4.5-3.8 5.5 2 .8 3.5 2.5 4.3 4.5h-3.2c-.7-1.6-2-2.8-3.8-3V17h-1C6.5 17 3.5 13 3 7z',
+    x: 'M4 4l16 16M20 4 4 20',
     youtube: 'M2.5 7.5c.2-1.5 1.2-2.5 2.7-2.7C7.5 4.5 12 4.5 12 4.5s4.5 0 6.8.3c1.5.2 2.5 1.2 2.7 2.7.3 2 .3 4.5.3 4.5s0 2.5-.3 4.5c-.2 1.5-1.2 2.5-2.7 2.7-2.3.3-6.8.3-6.8.3s-4.5 0-6.8-.3c-1.5-.2-2.5-1.2-2.7-2.7C2.2 14.5 2.2 12 2.2 12s0-2.5.3-4.5zM10 9v6l5-3z',
     tiktok: 'M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 5',
     telegram: 'M21 4 3 11l6 2 2 6 3-4 5 4z',
@@ -26,6 +34,7 @@
     update: 'M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M21 4v5h-5M3 20v-5h5',
     'new': 'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'
   };
+  var SOCIALS = { youtube: 'YouTube', tiktok: 'TikTok', telegram: 'Telegram', facebook: 'Facebook', instagram: 'Instagram', discord: 'Discord', vk: 'VK', x: 'X' };
   var BADGE_TEXT = { hot: 'HOT', update: 'UPDATE', 'new': 'NEW' };
   var STORES = [
     ['googlePlay', 'Google Play'], ['appStore', 'App Store'], ['ruStore', 'RuStore'],
@@ -40,6 +49,47 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function safeUrl(u) { return typeof u === 'string' && (/^https:\/\//i.test(u) || /^\/[^\/]/.test(u)); }
+  function pick(v, d) { return v == null ? d : v; }
+
+  /* Settings published in the admin («Сайт»). Without them the site uses _data/site.json and _data/i18n.json. */
+  function applySettings() {
+    var s = SET || {}, look = s.look || {}, c = s.contacts || {}, f = s.footer || {};
+    UI = JSON.parse(JSON.stringify(BASE_UI));
+    var tx = s.texts || {};
+    Object.keys(tx).forEach(function (l) {
+      if (!UI[l] || !tx[l] || typeof tx[l] !== 'object') return;
+      Object.keys(tx[l]).forEach(function (k) { var v = tx[l][k]; if (typeof v === 'string' && v.trim()) UI[l][k] = v; });
+    });
+    var legacy = BASE_SITE.socials || {};
+    SITE = {
+      catalogApi: BASE_SITE.catalogApi,
+      settingsApi: BASE_SITE.settingsApi,
+      email: pick(c.email, BASE_SITE.email),
+      showEmail: c.showEmail !== false,
+      googlePlayDev: pick(c.googlePlayDev, BASE_SITE.googlePlayDev),
+      socials: Array.isArray(c.socials) ? c.socials : Object.keys(legacy).map(function (k) { return { kind: k, url: legacy[k], on: true }; }),
+      background: /^(warm|sky|mint|sunset|image)$/.test(look.background) ? look.background : (BASE_SITE.background || 'warm'),
+      backgroundImage: look.backgroundImage,
+      floaters: look.floaters || BASE_SITE.floaters || 'clouds',
+      amount: look.amount || 'normal',
+      speed: look.speed || 'normal',
+      effects: Array.isArray(look.effects) ? look.effects : [],
+      logoUrl: safeUrl(look.logoUrl) ? look.logoUrl : '/assets/site/logo-96.png',
+      faviconUrl: safeUrl(look.faviconUrl) ? look.faviconUrl : '',
+      navContacts: f.contacts !== false,
+      footerPrivacy: f.privacy !== false
+    };
+    if (SITE.background === 'image' && !safeUrl(SITE.backgroundImage)) SITE.background = 'warm';
+    var b = document.body;
+    b.className = (b.className.replace(/(^|\s)bg-\S+/g, ' ').trim() + ' bg-' + SITE.background).trim();
+    b.style.setProperty('--games-bg', SITE.background === 'image' ? 'url("' + SITE.backgroundImage.replace(/["\\]/g, '') + '")' : 'none');
+    if (SITE.faviconUrl) {
+      document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function (l) { l.href = SITE.faviconUrl; l.removeAttribute('type'); });
+    }
+  }
+  applySettings();
+
   function t(key) { return (UI[lang] && UI[lang][key]) || UI.en[key] || ''; }
   function gt(g, field) {
     var tx = g.texts || {};
@@ -95,13 +145,13 @@
   function headerHtml() {
     var home = HP.page === 'home';
     var nav = '<a class="navlink" href="' + (home ? '#games' : '/' + langQs() + '#games') + '">' + esc(t('navGames')) + '</a>' +
-      '<a class="navlink" href="#contacts">' + esc(t('navContacts')) + '</a>';
+      (SITE.navContacts ? '<a class="navlink" href="#contacts">' + esc(t('navContacts')) + '</a>' : '');
     var cur = LANGS.filter(function (l) { return l[0] === lang; })[0];
     var menu = LANGS.map(function (l) {
       return '<button type="button" role="menuitemradio" aria-checked="' + (l[0] === lang) + '" class="lgi' + (l[0] === lang ? ' on' : '') + '" data-lang="' + l[0] + '"><span>' + esc(l[1]) + '</span><small>' + l[0].toUpperCase() + '</small></button>';
     }).join('');
     return '<header class="wrap top">' +
-      '<a class="brand" href="/' + langQs() + '"><img src="/assets/site/logo-96.png" alt="" width="44" height="44"><span>Haenphi</span></a>' +
+      '<a class="brand" href="/' + langQs() + '"><img src="' + esc(SITE.logoUrl) + '" alt="" width="44" height="44"><span>Haenphi</span></a>' +
       '<nav class="nav" aria-label="Menu">' + nav +
       '<div class="langdd"><button type="button" class="lang" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(t('language')) + '">' + ico('globe') + esc(cur[1]) + ico('chev', ' style="width:14px;height:14px"') + '</button>' +
       '<div class="langmenu" id="langmenu" role="menu" hidden>' + menu + '</div></div>' +
@@ -117,24 +167,48 @@
   /* ---------- floaters behind the game grid ---------- */
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function floatersHtml() {
-    var kind = SITE.floaters || 'clouds', n = 9, out = '';
+    var kind = SITE.floaters || 'clouds', out = '';
+    var n = { few: 5, normal: 9, many: 15 }[SITE.amount] || 9;
+    var sp = { slow: 1.6, normal: 1, fast: 0.6 }[SITE.speed] || 1;
+    var fx = SITE.effects.filter(function (e) { return e && e.id === kind; })[0];
+    if (fx) return customFloatersHtml(fx, n, sp);
     for (var i = 0; i < n; i++) {
       var a = rnd(i + 1), b = rnd(i + 7), c = rnd(i + 13);
       if (kind === 'clouds') {
-        var w = 120 + Math.round(a * 180), dur = Math.round(80 + c * 60);
+        var w = 120 + Math.round(a * 180), dur = Math.round((80 + c * 60) * sp);
         out += '<span class="cloud" style="width:' + w + 'px;height:' + Math.round(w * .5) + 'px;top:' + Math.round(10 + b * 1100) + 'px;animation-duration:' + dur + 's;animation-delay:-' + Math.round((i / n + rnd(i + 29) * .5 / n) * dur) + 's;opacity:' + (.7 + c * .3).toFixed(2) + '">' +
           '<svg viewBox="0 0 220 110" style="transform:scaleX(' + (rnd(i + 41) > .5 ? -1 : 1) + ')"><defs><linearGradient id="cg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE9F4"/></linearGradient></defs>' +
           '<path fill="url(#cg' + i + ')" d="M40 100c-20 0-32-14-32-30s14-30 32-28c4-18 22-30 42-26 10-14 30-20 48-12 14-10 36-6 46 10 22-2 38 14 36 34 14 4 22 16 20 30-2 14-14 22-28 22z"/></svg></span>';
       } else if (kind === 'fireflies') {
-        out += '<span class="fly2" style="left:' + Math.round(a * 96) + '%;top:' + Math.round(5 + b * 90) + '%;animation-duration:' + Math.round(7 + c * 5) + 's;animation-delay:-' + Math.round(a * 10) + 's"></span>';
+        out += '<span class="fly2" style="left:' + Math.round(a * 96) + '%;top:' + Math.round(5 + b * 90) + '%;animation-duration:' + Math.round((7 + c * 5) * sp) + 's;animation-delay:-' + Math.round(a * 10) + 's"></span>';
       } else if (kind === 'leaves') {
-        out += '<span class="leaf" style="left:' + Math.round(a * 96) + '%;width:' + Math.round(18 + b * 22) + 'px;height:' + Math.round(18 + b * 22) + 'px;animation-duration:' + Math.round(16 + c * 12) + 's;animation-delay:-' + Math.round(a * 25) + 's;color:' + ['#7FB77E', '#E3A23B', '#C9692E', '#5E9C6B'][i % 4] + '"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 9 4 17c0 1.5.3 2.7.7 3.7C6 15 10 11 15 9c-4 3-7 7-8.5 12 1 .2 2 .3 3 .3 7 0 11-6 10.5-18.3z"/></svg></span>';
+        out += '<span class="leaf" style="left:' + Math.round(a * 96) + '%;width:' + Math.round(18 + b * 22) + 'px;height:' + Math.round(18 + b * 22) + 'px;animation-duration:' + Math.round((16 + c * 12) * sp) + 's;animation-delay:-' + Math.round(a * 25) + 's;color:' + ['#7FB77E', '#E3A23B', '#C9692E', '#5E9C6B'][i % 4] + '"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 9 4 17c0 1.5.3 2.7.7 3.7C6 15 10 11 15 9c-4 3-7 7-8.5 12 1 .2 2 .3 3 .3 7 0 11-6 10.5-18.3z"/></svg></span>';
       } else if (kind === 'snow') {
         var arm = 'M12 12V2M12 5.5 9.6 3.4M12 5.5l2.4-2.1M12 8.6 9.9 6.9M12 8.6l2.1-1.7';
         var sw = Math.round(22 + b * 26);
-        out += '<span class="flake" style="left:' + Math.round(a * 98) + '%;width:' + sw + 'px;height:' + sw + 'px;opacity:' + (.7 + c * .3).toFixed(2) + ';animation-duration:' + Math.round(14 + c * 12) + 's;animation-delay:-' + Math.round(a * 25) + 's"><svg viewBox="0 0 24 24">' +
+        out += '<span class="flake" style="left:' + Math.round(a * 98) + '%;width:' + sw + 'px;height:' + sw + 'px;opacity:' + (.7 + c * .3).toFixed(2) + ';animation-duration:' + Math.round((14 + c * 12) * sp) + 's;animation-delay:-' + Math.round(a * 25) + 's"><svg viewBox="0 0 24 24">' +
           [0, 60, 120, 180, 240, 300].map(function (r) { return '<path transform="rotate(' + r + ' 12 12)" d="' + arm + '"/>'; }).join('') + '</svg></span>';
       }
+    }
+    return '<div class="floaters" aria-hidden="true">' + out + '</div>';
+  }
+
+  /* Own effect from PNG pictures uploaded in the admin: they take turns, move as chosen there. */
+  function customFloatersHtml(fx, n, sp) {
+    var imgs = (fx.images || []).filter(safeUrl);
+    if (!imgs.length) return '';
+    var motion = /^(side|fall|rise|twinkle)$/.test(fx.motion) ? fx.motion : 'side';
+    var base = { s: 28, m: 44, l: 68 }[fx.size] || 44;
+    var cls = 'fx fx-' + motion + (fx.spin ? ' spin' : '') + (fx.translucent ? ' half' : '') + (fx.hideOnPhone ? ' nophone' : '');
+    var durs = { side: [60, 50], fall: [16, 12], rise: [18, 12], twinkle: [3, 3] }[motion];
+    var out = '';
+    for (var i = 0; i < n; i++) {
+      var a = rnd(i + 1), b = rnd(i + 7), c = rnd(i + 13);
+      var size = Math.round(base * (0.75 + b * 0.5)), dur = Math.round((durs[0] + c * durs[1]) * sp * 10) / 10;
+      var pos = motion === 'side' ? 'top:' + Math.round(10 + b * 1100) + 'px' :
+        motion === 'twinkle' ? 'left:' + Math.round(a * 96) + '%;top:' + Math.round(4 + b * 92) + '%' : 'left:' + Math.round(a * 96) + '%';
+      out += '<span class="' + cls + '" style="' + pos + ';width:' + size + 'px;height:' + size + 'px;animation-duration:' + dur + 's;animation-delay:-' + Math.round(a * dur * 10) / 10 + 's">' +
+        '<img src="' + esc(imgs[i % imgs.length]) + '" alt="" loading="lazy"></span>';
     }
     return '<div class="floaters" aria-hidden="true">' + out + '</div>';
   }
@@ -154,19 +228,20 @@
 
   /* ---------- contacts and footer ---------- */
   function contactsHtml() {
-    var so = SITE.socials || {}, links = '';
-    if (SITE.email) links += '<a class="social" href="mailto:' + esc(SITE.email) + '">' + ico('mail') + esc(SITE.email) + '</a>';
-    [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['telegram', 'Telegram'], ['facebook', 'Facebook']].forEach(function (s) {
-      if (so[s[0]]) links += '<a class="social" href="' + esc(so[s[0]]) + '" target="_blank" rel="noopener">' + ico(s[0]) + s[1] + '</a>';
+    var links = '';
+    if (SITE.email && SITE.showEmail) links += '<a class="social" href="mailto:' + esc(SITE.email) + '">' + ico('mail') + esc(SITE.email) + '</a>';
+    (SITE.socials || []).forEach(function (s) {
+      if (!s || s.on === false || !SOCIALS[s.kind] || !/^https:\/\//i.test(s.url || '')) return;
+      links += '<a class="social" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + ico(s.kind) + SOCIALS[s.kind] + '</a>';
     });
-    if (SITE.googlePlayDev) links += '<a class="social" href="' + esc(SITE.googlePlayDev) + '" target="_blank" rel="noopener">' + ico('play') + esc(t('devPage')) + '</a>';
+    if (/^https:\/\//i.test(SITE.googlePlayDev || '')) links += '<a class="social" href="' + esc(SITE.googlePlayDev) + '" target="_blank" rel="noopener">' + ico('play') + esc(t('devPage')) + '</a>';
     return '<section class="contacts" id="contacts">' +
       '<img class="contacts-bg" src="/assets/site/games/horse-cover.webp" alt="" loading="lazy">' +
       '<div class="contacts-shade"></div><div class="wrap">' +
       '<h2 class="h-font rv sec-title" style="font-size:44px">' + esc(t('contactsTitle')) + '</h2>' +
       '<p class="contacts-lead">' + esc(t('contactsLead')) + '</p>' +
       '<div class="socials">' + links + '</div>' +
-      '<div class="foot"><p>© ' + new Date().getFullYear() + ' Haenphi</p><nav><a href="/' + langQs() + '#games">' + esc(t('navGames')) + '</a><a href="/privacy/' + langQs() + '">' + esc(t('privacy')) + '</a></nav></div>' +
+      '<div class="foot"><p>© ' + new Date().getFullYear() + ' Haenphi</p><nav><a href="/' + langQs() + '#games">' + esc(t('navGames')) + '</a>' + (SITE.footerPrivacy ? '<a href="/privacy/' + langQs() + '">' + esc(t('privacy')) + '</a>' : '') + '</nav></div>' +
       '</div></section>';
   }
 
@@ -325,13 +400,56 @@
     else if (HP.page === 'privacy') renderPrivacy();
     else if (HP.page === 'notfound') renderNotFound();
     else renderHome();
-    if (location.hash && location.hash.length > 1) {
+    /* Not inside a frame (the admin's preview): there scrollIntoView would scroll the admin page too. */
+    if (location.hash && location.hash.length > 1 && window.parent === window) {
       var target = document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView();
     }
   }
 
   render();
+
+  function rerender() { if (!modalEl) { var y = window.scrollY; render(); window.scrollTo({ top: y, behavior: 'instant' }); } }
+
+  /* Preview inside the admin («Сайт»): the admin sends its draft, nothing is stored or fetched. */
+  var PREVIEW = /(^|[?&])preview=1(&|$)/.test(location.search.slice(1)) && window.parent !== window;
+  var ADMIN_ORIGINS = ['https://promoforge.haenphi.com'], previewScrolled = false;
+  if (PREVIEW) {
+    window.addEventListener('message', function (e) {
+      var local = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(e.origin);
+      if ((ADMIN_ORIGINS.indexOf(e.origin) < 0 && !local) || !e.data || e.data.type !== 'hp-preview' || typeof e.data.settings !== 'object') return;
+      SET = e.data.settings;
+      applySettings();
+      rerender();
+      if (!previewScrolled && location.hash.length > 1) {
+        previewScrolled = true;
+        var target = document.getElementById(location.hash.slice(1));
+        /* scrollTo, not scrollIntoView: only this frame scrolls, not the admin page around it. */
+        if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+      }
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (a && !a.getAttribute('href').startsWith('#')) e.preventDefault();
+    }, true);
+    window.parent.postMessage({ type: 'hp-preview-ready' }, '*');
+  }
+
+  /* Fresh settings from the admin. The last ones seen are kept in the browser and used first. */
+  if (!PREVIEW && SITE.settingsApi && window.fetch) {
+    fetch(SITE.settingsApi, { credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+        var json = JSON.stringify(data);
+        if (json === JSON.stringify(SET || {})) return;
+        SET = data;
+        try { localStorage.setItem('hp-set', json); } catch (e) {}
+        applySettings();
+        rerender();
+      })
+      .catch(function () {});
+  }
 
   /* Fresh catalog from the admin, when it is configured. The built-in copy is shown first. */
   if (SITE.catalogApi && window.fetch) {
@@ -343,7 +461,7 @@
         if (!data || !Array.isArray(data.games) || !data.games.length) return;
         if (JSON.stringify(data.games) === JSON.stringify(catalog.games)) return;
         catalog = data;
-        if (!modalEl) { var y = window.scrollY; render(); window.scrollTo(0, y); }
+        rerender();
       })
       .catch(function () {});
   }
