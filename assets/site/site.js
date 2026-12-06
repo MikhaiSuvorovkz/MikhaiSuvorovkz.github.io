@@ -30,6 +30,7 @@
     tiktok: 'M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 5',
     telegram: 'M21 4 3 11l6 2 2 6 3-4 5 4z',
     facebook: 'M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z',
+    apple: 'M12 7.2c-1-1.4-2.9-2-4.4-1.4C5.2 6.8 4.6 10 5.6 13.1c.9 2.9 2.7 5.9 4.4 5.9 1 0 1.3-.6 2-.6s1 .6 2 .6c1.7 0 3.4-2.9 4.4-5.6-1.5-.7-2.5-2.1-2.5-3.8 0-1.3.6-2.4 1.6-3.1-1-1.3-2.5-1.8-3.7-1.5-.7.2-1.3.6-1.8 1.2zM12 7.2c0-2.1 1.3-3.6 3-4.2', 
     hot: 'M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5C7 10 8.5 8.5 9 7c.5 2 1.5 3 2.5 3.5C11.5 7.5 11 5 12 2z',
     update: 'M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M21 4v5h-5M3 20v-5h5',
     'new': 'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'
@@ -250,6 +251,14 @@
       '</div></section>';
   }
 
+  /* Big store buttons: Google Play, and App Store once the game has that link. */
+  function storeCtas(g) {
+    var st = (g && g.stores) || {}, out = '';
+    if (safeUrl(st.googlePlay)) out += '<a class="cta gold" href="' + esc(st.googlePlay) + '" target="_blank" rel="noopener">' + ico('play') + 'Google Play</a>';
+    if (safeUrl(st.appStore)) out += '<a class="cta gold" href="' + esc(st.appStore) + '" target="_blank" rel="noopener">' + ico('apple') + 'App Store</a>';
+    return out;
+  }
+
   /* ---------- pages ---------- */
   function renderHome() {
     var list = games();
@@ -259,7 +268,7 @@
     var rest = list.filter(function (g) { return !g.badge; });
     var heroBadge = heroGame && heroGame.badge ? '<span class="badge b-' + heroGame.badge + ' static" style="animation:rise .7s ease both">' + ico(heroGame.badge) + BADGE_TEXT[heroGame.badge] + ' · ' + esc(shortName(heroGame.name)) + '</span>' :
       (heroGame ? '<span class="badge static hero-name" style="animation:rise .7s ease both">' + esc(shortName(heroGame.name)) + '</span>' : '');
-    var heroCta = heroGame && heroGame.stores && heroGame.stores.googlePlay ? '<a class="cta gold" href="' + esc(heroGame.stores.googlePlay) + '" target="_blank" rel="noopener">' + ico('play') + esc(t(heroGame.badge === 'new' ? 'playNew' : 'playNow')) + '</a>' : '';
+    var heroCta = storeCtas(heroGame);
     var html = '<section class="hero" id="top"><img class="hero-img" src="' + esc(heroImg) + '" alt="" fetchpriority="high"><div class="hero-shade"></div>' + fliesHtml() +
       headerHtml() +
       '<div class="wrap hero-body">' + heroBadge +
@@ -292,7 +301,7 @@
       '<div class="wrap ghero-body">' + (g.badge ? '<span class="badge b-' + g.badge + ' static">' + ico(g.badge) + BADGE_TEXT[g.badge] + '</span>' : '') +
       '<div class="ghero-head"><img src="' + esc(g.icon) + '" alt="" width="112" height="112"><h1 class="h-font">' + esc(g.name) + '</h1></div>' +
       '<p class="hero-lead">' + esc(gt(g, 'description')) + '</p>' +
-      '<div class="hero-ctas">' + (g.stores && g.stores.googlePlay ? '<a class="cta gold" href="' + esc(g.stores.googlePlay) + '" target="_blank" rel="noopener">' + ico('play') + 'Google Play</a>' : '') +
+      '<div class="hero-ctas">' + storeCtas(g) +
       '<a class="cta glass" href="/' + langQs() + '#games">' + ico('back') + esc(t('back')) + '</a></div></div></section>' +
       '<section class="gpage"><div class="wrap">' +
       '<div class="card"><h2 class="h-font">' + esc(t('whyTitle')) + '</h2><p class="muted">' + esc(gt(g, 'why')) + '</p>' +
