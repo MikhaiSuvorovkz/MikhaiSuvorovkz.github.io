@@ -70,8 +70,9 @@
 - Каталог игр: `_data/games.json` (формат согласован с админкой: slug, name, order, visible, badge
   hot/update/new/null, icon, cover, shots, stores{googlePlay,appStore,ruStore,appGallery,amazon,web},
   privacyUrl, texts{en,ru,es,pt,fr,de,it,bg:{description,why,note,news}}). Публикуется как `/games.json`.
-  Когда в админке появится `GET /client-api/site/games`, вписать адрес в `_data/site.json` → `catalogApi`:
-  сайт сначала показывает встроенный каталог, потом подменяет его свежим из админки.
+  С 2026-12-06 сайт берёт каталог из админки: `_data/site.json` → `catalogApi` = `/client-api/site/games`.
+  Сначала показывается встроенная копия из `_data/games.json`, потом её подменяет свежая из админки.
+  Страницы `/<slug>/` статичные: при новом slug в админке нужна папка `<slug>/index.html`.
 - Тексты интерфейса на 8 языках: `_data/i18n.json`; язык: `?lang=`, потом выбор пользователя, потом
   язык браузера, иначе EN. Нет перевода → EN.
 - Контакты и соцсети: `_data/site.json` (пустая ссылка соцсети не показывается).

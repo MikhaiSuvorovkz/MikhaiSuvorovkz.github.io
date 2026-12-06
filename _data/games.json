@@ -165,7 +165,7 @@
    ],
    "stores": {
     "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.wolf.simulator",
-    "appStore": null,
+    "appStore": "https://apps.apple.com/us/app/wild-forest-wolf-simulator/id6477607458",
     "ruStore": null,
     "appGallery": null,
     "amazon": null,
@@ -459,7 +459,7 @@
    ],
    "stores": {
     "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.fox.family.simulator",
-    "appStore": null,
+    "appStore": "https://apps.apple.com/us/app/fox-family-simulator/id6499540650",
     "ruStore": null,
     "appGallery": null,
     "amazon": null,
