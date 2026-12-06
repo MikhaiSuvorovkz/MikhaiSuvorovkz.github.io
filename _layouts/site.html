@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign game = nil -%}
+{%- if page.slug -%}{%- assign game = site.data.games.games | where: "slug", page.slug | first -%}{%- endif -%}
+{%- if game -%}
+  {%- assign ptitle = game.name | append: " | Haenphi" -%}
+  {%- assign pdesc = game.texts.en.description -%}
+  {%- assign pimage = "/assets/site/games/" | append: game.slug | append: "-og.jpg" -%}
+  {%- assign purl = "/" | append: game.slug | append: "/" -%}
+{%- else -%}
+  {%- assign ptitle = page.title | default: "Haenphi | Animal family simulator games" -%}
+  {%- assign pdesc = site.data.i18n.ui.en.lead -%}
+  {%- assign pimage = "/assets/site/og.jpg" -%}
+  {%- assign purl = page.url -%}
+{%- endif -%}
+<title>{{ ptitle }}</title>
+<meta name="description" content="{{ pdesc | escape }}">
+<link rel="canonical" href="https://haenphi.com{{ purl }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haenphi">
+<meta property="og:title" content="{{ ptitle | escape }}">
+<meta property="og:description" content="{{ pdesc | escape }}">
+<meta property="og:url" content="https://haenphi.com{{ purl }}">
+<meta property="og:image" content="https://haenphi.com{{ pimage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2A20">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/site/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/site/apple-touch-icon.png">
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" href="/assets/site/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/site/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site/site.css?v={{ site.time | date: '%s' }}">
+<script>
+window.HP = {
+  page: {{ page.kind | default: "home" | jsonify }},
+  slug: {{ page.slug | jsonify }},
+  site: {{ site.data.site | jsonify }},
+  i18n: {{ site.data.i18n | jsonify }},
+  catalog: {{ site.data.games | jsonify }}
+};
+</script>
+</head>
+<body class="bg-{{ site.data.site.background | default: 'warm' }}">
+<div class="sprog" aria-hidden="true"></div>
+<a class="totop" href="#top" data-t-aria="toTop" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<div id="app">
+{{ content }}
+</div>
+<script src="/assets/site/site.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>
