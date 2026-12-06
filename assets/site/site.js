@@ -81,6 +81,7 @@
       heroGame: (s.home && typeof s.home.heroGame === 'string') ? s.home.heroGame : (BASE_SITE.heroGame || ''),
       partnersEmail: c.partnersEmail || pick(c.email, BASE_SITE.email),
       partnerApi: BASE_SITE.partnerApi || '/client-api/site/partner-request',
+      contactApi: BASE_SITE.contactApi || '/client-api/site/contact',
       soonCard: !(s.partners && s.partners.soonCard === false),
       navContacts: f.contacts !== false,
       footerPrivacy: f.privacy !== false
@@ -364,11 +365,37 @@
     return tg ? ' · <a href="' + esc(tg.url) + '" target="_blank" rel="noopener" style="font-weight:700">Telegram</a>' : '';
   }
   function mailModal(addr) {
-    openModal('<div class="dlg-body" style="padding-top:30px"><div class="dlg-head" style="align-items:center"><span class="mailico">' + ico('mail') + '</span><h3 class="h-font">' + esc(t('mailTitle')) + '</h3></div>' +
+    openModal('<form class="dlg-body cform" style="padding-top:30px" novalidate data-addr="' + esc(addr) + '"><div class="dlg-head" style="align-items:center"><span class="mailico">' + ico('mail') + '</span><h3 class="h-font">' + esc(t('mailTitle')) + '</h3></div>' +
       '<p class="muted">' + esc(t('mailLead')) + '</p>' +
-      '<div class="linkrow"><span class="mailaddr">' + esc(addr) + '</span><button type="button" class="copybtn" data-copy="' + esc(addr) + '" data-copy-label="p_copy">' + esc(t('p_copy')) + '</button></div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="store main" href="mailto:' + esc(addr) + '">' + ico('mail') + esc(t('writeEmail')) + '</a>' +
-      (HP.page !== 'partners' ? '<a class="store" href="/partners/' + langQs() + '">' + esc(t('pubs')) + '</a>' : '') + '</div></div>', t('mailTitle'));
+      '<label class="fld">' + esc(t('m_name')) + '<input name="name" autocomplete="name" maxlength="120"></label>' +
+      '<label class="fld">' + esc(t('m_email')) + '<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
+      '<input name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">' +
+      '<label class="fld">' + esc(t('m_msg')) + '<textarea name="message" rows="5" maxlength="3000" required></textarea></label>' +
+      '<p class="ferr" role="alert" hidden></p>' +
+      '<button type="submit" class="cta gold" style="align-self:flex-start">' + ico('mail') + esc(t('m_send')) + '</button>' +
+      '<div class="linkrow"><span class="small" style="font-size:14px">' + esc(t('m_orMail')) + '</span><span class="mailaddr">' + esc(addr) + '</span><button type="button" class="copybtn" data-copy="' + esc(addr) + '" data-copy-label="p_copy">' + esc(t('p_copy')) + '</button></div>' +
+      (HP.page !== 'partners' ? '<p class="small"><a href="/partners/' + langQs() + '" style="font-weight:700">' + esc(t('pubs')) + '</a></p>' : '') +
+      '</form>', t('mailTitle'));
+  }
+  function submitContact(form) {
+    var err = form.querySelector('.ferr');
+    var val = function (n) { var f = form.elements[n]; return f ? String(f.value || '').trim() : ''; };
+    var data = { name: val('name'), email: val('email'), message: val('message'), website: val('website'), lang: lang, page: location.pathname };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !data.message) { err.textContent = t('m_need'); err.hidden = false; return; }
+    err.hidden = true;
+    var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    var addr = form.getAttribute('data-addr');
+    var viaMail = function () {
+      location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('Haenphi: ' + (data.name || data.email)) + '&body=' + encodeURIComponent(data.message + '\n\n' + (data.name ? data.name + '\n' : '') + data.email);
+      sentModal('m_mailOpened');
+    };
+    if (!window.fetch || !SITE.contactApi) return viaMail();
+    fetch(SITE.contactApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit' })
+      .then(function (r) {
+        if (r.ok) return sentModal('m_sentP', 'm_sentH');
+        if (r.status === 400) return r.json().then(function (j) { err.textContent = (j && j.field === 'email') ? t('m_need') : ((j && j.message) || t('m_need')); err.hidden = false; btn.disabled = false; }, function () { viaMail(); });
+        viaMail();
+      }, viaMail);
   }
   function formModal(slug) {
     var g = slug ? findGame(slug) : null;
@@ -392,9 +419,10 @@
       (SITE.partnersEmail ? '<div class="linkrow"><span class="small" style="font-size:14px">' + esc(t('p_orDirect')) + '</span><span class="mailaddr">' + esc(SITE.partnersEmail) + '</span><button type="button" class="copybtn" data-copy="' + esc(SITE.partnersEmail) + '" data-copy-label="p_copy">' + esc(t('p_copy')) + '</button>' + telegramLink() + '</div>' : '') +
       '</form>', t(g ? 'p_mReq' : 'p_mContact'));
   }
-  function sentModal(textKey) {
-    openModal('<div class="dlg-body" style="padding-top:30px;align-items:flex-start"><span class="mailico ok">✓</span><h3 class="h-font">' + esc(t('p_sentH')) + '</h3><p class="muted">' + esc(t(textKey)) + '</p>' +
-      '<button type="button" class="cta gold" data-close>' + esc(t('p_done')) + '</button></div>', t('p_sentH'));
+  function sentModal(textKey, headKey) {
+    headKey = headKey || 'p_sentH';
+    openModal('<div class="dlg-body" style="padding-top:30px;align-items:flex-start"><span class="mailico ok">✓</span><h3 class="h-font">' + esc(t(headKey)) + '</h3><p class="muted">' + esc(t(textKey)) + '</p>' +
+      '<button type="button" class="cta gold" data-close>' + esc(t('p_done')) + '</button></div>', t(headKey));
   }
   function submitForm(form) {
     var err = form.querySelector('.ferr');
@@ -504,6 +532,8 @@
     }
   });
   document.addEventListener('submit', function (e) {
+    var cform = e.target.closest('.cform');
+    if (cform) { e.preventDefault(); submitContact(cform); return; }
     var form = e.target.closest('.pform');
     if (!form) return;
     e.preventDefault();
