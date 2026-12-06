@@ -48,8 +48,8 @@
 - Репозиторий создан и опубликован как `MikhaiSuvorovkz/MikhaiSuvorovkz.github.io`.
 - Главная страница собрана в `index.html`.
 - Политика конфиденциальности собрана в `privacy-policy.md` через Jekyll layout.
-- `app-ads.txt` лежит в корне сайта и содержит строку AdMob:
-  `google.com, pub-5851292782907536, DIRECT, f08c47fec0942fa0`
+- `app-ads.txt` лежит в корне сайта: список Appodeal (оба аккаунта), строки `google.com` в нём есть.
+  Старая строка AdMob `pub-5851292782907536` убрана коммитом «fix: update AdMob publisher ID».
 - Hero-изображение лежит в `assets/horse-family-hero.png`.
 
 ## Структура
