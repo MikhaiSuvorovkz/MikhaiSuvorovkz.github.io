@@ -1,0 +1,12 @@
+---
+layout: site
+kind: game
+slug: fox
+---
+{% assign g = site.data.games.games | where: "slug", page.slug | first %}
+<div id="ssr" class="ssr">
+<h1>{{ g.name }}</h1>
+<p>{{ g.texts.en.description }}</p>
+<p>{{ g.texts.en.why }}</p>
+<p><a href="{{ g.stores.googlePlay }}">Google Play</a> | <a href="{{ g.privacyUrl }}">Privacy policy</a> | <a href="/">All games</a></p>
+</div>

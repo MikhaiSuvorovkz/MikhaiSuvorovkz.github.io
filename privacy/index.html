@@ -1,0 +1,15 @@
+---
+layout: site
+kind: privacy
+title: "Privacy policies | Haenphi"
+---
+<div id="ssr" class="ssr">
+<h1>Privacy policies</h1>
+<ul>
+{%- assign games = site.data.games.games | where: "visible", true | sort: "order" -%}
+{%- for g in games %}
+<li><a href="{{ g.privacyUrl }}">{{ g.name }}</a></li>
+{%- endfor %}
+<li><a href="/unimix-studio/privacy-policy/">UNIMIX STUDIO</a></li>
+</ul>
+</div>

@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://haenphi.com/</loc></url>
+{%- assign games = site.data.games.games | where: "visible", true | sort: "order" %}
+{%- for g in games %}
+<url><loc>https://haenphi.com/{{ g.slug }}/</loc></url>
+{%- endfor %}
+<url><loc>https://haenphi.com/privacy/</loc></url>
+</urlset>

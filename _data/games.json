@@ -1,0 +1,733 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-06T09:00:00Z",
+ "games": [
+  {
+   "slug": "deer",
+   "name": "Deer Simulator: Animal Family",
+   "order": 1,
+   "visible": true,
+   "badge": "new",
+   "icon": "/assets/site/games/deer-icon.webp",
+   "cover": "/assets/site/games/deer-cover.webp",
+   "shots": [
+    "/assets/site/games/deer-shot1.webp",
+    "/assets/site/games/deer-shot2.webp",
+    "/assets/site/games/deer-shot3.webp",
+    "/assets/site/games/deer-shot4.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.deer.simulator.animal.sim.family",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/deer-simulator-animal-family/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Live as a wild deer, explore forests and beaches, complete quests, and create your own family.",
+     "why": "Calm forests, sunny beaches and a family to raise.",
+     "note": "Just released",
+     "news": ""
+    },
+    "ru": {
+     "description": "Живи как дикий олень: исследуй леса и пляжи, выполняй задания и создай свою семью.",
+     "why": "Тихие леса, солнечные пляжи и своя семья оленей.",
+     "note": "Только что вышла",
+     "news": ""
+    },
+    "es": {
+     "description": "Vive como un ciervo salvaje, explora bosques y playas, cumple misiones y forma tu propia familia.",
+     "why": "Bosques tranquilos, playas soleadas y una familia que criar.",
+     "note": "Recién salido",
+     "news": ""
+    },
+    "pt": {
+     "description": "Viva como um cervo selvagem, explore florestas e praias, cumpra missões e forme sua própria família.",
+     "why": "Florestas tranquilas, praias ensolaradas e uma família para criar.",
+     "note": "Acabou de sair",
+     "news": ""
+    },
+    "fr": {
+     "description": "Vis comme un cerf sauvage, explore forêts et plages, accomplis des quêtes et fonde ta propre famille.",
+     "why": "Forêts paisibles, plages ensoleillées et une famille à élever.",
+     "note": "Tout nouveau",
+     "news": ""
+    },
+    "de": {
+     "description": "Lebe als wilder Hirsch, erkunde Wälder und Strände, erfülle Aufgaben und gründe deine eigene Familie.",
+     "why": "Ruhige Wälder, sonnige Strände und eine Familie zum Großziehen.",
+     "note": "Gerade erschienen",
+     "news": ""
+    },
+    "it": {
+     "description": "Vivi come un cervo selvatico, esplora foreste e spiagge, completa missioni e crea la tua famiglia.",
+     "why": "Foreste tranquille, spiagge assolate e una famiglia da crescere.",
+     "note": "Appena uscito",
+     "news": ""
+    },
+    "bg": {
+     "description": "Живей като див елен, изследвай гори и плажове, изпълнявай мисии и създай свое семейство.",
+     "why": "Спокойни гори, слънчеви плажове и семейство за отглеждане.",
+     "note": "Току-що излезе",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "skymane",
+   "name": "Skymane: Horse & Pegasus Sim",
+   "order": 2,
+   "visible": true,
+   "badge": "new",
+   "icon": "/assets/site/games/skymane-icon.webp",
+   "cover": "/assets/site/games/skymane-cover.webp",
+   "shots": [
+    "/assets/site/games/skymane-shot1.webp",
+    "/assets/site/games/skymane-shot2.webp",
+    "/assets/site/games/skymane-shot3.webp",
+    "/assets/site/games/skymane-shot4.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=forest.horse.simulator.free.sim.games.kids",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/skymane/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Play as a brave wild horse, rescue the people of a storm-torn valley, rebuild their village and one day fly your own Pegasus. 100 missions across 8 chapters.",
+     "why": "A story adventure with horses, Pegasi and flights over the valley.",
+     "note": "Just released",
+     "news": ""
+    },
+    "ru": {
+     "description": "Стань смелой дикой лошадью: спасай жителей долины после бури, отстраивай деревню и однажды взлети на своём пегасе. 100 заданий в 8 главах.",
+     "why": "Сюжетное приключение с лошадьми, пегасами и полётами над долиной.",
+     "note": "Только что вышла",
+     "news": ""
+    },
+    "es": {
+     "description": "Juega como un valiente caballo salvaje, rescata a la gente de un valle arrasado por la tormenta, reconstruye su aldea y algún día vuela con tu propio Pegaso. 100 misiones en 8 capítulos.",
+     "why": "Una aventura con historia, caballos, pegasos y vuelos sobre el valle.",
+     "note": "Recién salido",
+     "news": ""
+    },
+    "pt": {
+     "description": "Jogue como um cavalo selvagem corajoso, resgate o povo de um vale devastado pela tempestade, reconstrua a vila e um dia voe com seu próprio Pégaso. 100 missões em 8 capítulos.",
+     "why": "Uma aventura com história, cavalos, pégasos e voos sobre o vale.",
+     "note": "Acabou de sair",
+     "news": ""
+    },
+    "fr": {
+     "description": "Incarne un cheval sauvage courageux, sauve les habitants d’une vallée ravagée par la tempête, reconstruis leur village et vole un jour sur ton propre Pégase. 100 missions en 8 chapitres.",
+     "why": "Une aventure scénarisée avec chevaux, pégases et vols au-dessus de la vallée.",
+     "note": "Tout nouveau",
+     "news": ""
+    },
+    "de": {
+     "description": "Spiele ein mutiges Wildpferd, rette die Bewohner eines vom Sturm verwüsteten Tals, baue ihr Dorf wieder auf und flieg eines Tages deinen eigenen Pegasus. 100 Missionen in 8 Kapiteln.",
+     "why": "Ein Story-Abenteuer mit Pferden, Pegasi und Flügen über das Tal.",
+     "note": "Gerade erschienen",
+     "news": ""
+    },
+    "it": {
+     "description": "Gioca come un coraggioso cavallo selvaggio, salva gli abitanti di una valle devastata dalla tempesta, ricostruisci il loro villaggio e un giorno vola sul tuo Pegaso. 100 missioni in 8 capitoli.",
+     "why": "Un’avventura con storia, cavalli, pegasi e voli sopra la valle.",
+     "note": "Appena uscito",
+     "news": ""
+    },
+    "bg": {
+     "description": "Играй като смел див кон, спасявай жителите на долина след бурята, възстанови селото им и един ден полети със своя пегас. 100 мисии в 8 глави.",
+     "why": "Сюжетно приключение с коне, пегаси и полети над долината.",
+     "note": "Току-що излезе",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "wolf",
+   "name": "Wolf Family Simulator",
+   "order": 3,
+   "visible": true,
+   "badge": "hot",
+   "icon": "/assets/site/games/wolf-icon.webp",
+   "cover": "/assets/site/games/wolf-cover.webp",
+   "shots": [
+    "/assets/site/games/wolf-shot1.webp",
+    "/assets/site/games/wolf-shot2.webp",
+    "/assets/site/games/wolf-shot3.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.wolf.simulator",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/wolf-simulator/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Travel through snowy forests and guide a wolf pack together.",
+     "why": "Lead your own pack through snowy forests.",
+     "note": "Most played this week",
+     "news": ""
+    },
+    "ru": {
+     "description": "Путешествуй по снежным лесам и веди за собой стаю волков.",
+     "why": "Веди свою стаю через снежные леса.",
+     "note": "Чаще всех играют на этой неделе",
+     "news": ""
+    },
+    "es": {
+     "description": "Viaja por bosques nevados y guía juntos a una manada de lobos.",
+     "why": "Guía a tu manada por bosques nevados.",
+     "note": "El más jugado esta semana",
+     "news": ""
+    },
+    "pt": {
+     "description": "Viaje por florestas nevadas e guie uma alcateia de lobos.",
+     "why": "Lidere sua alcateia por florestas nevadas.",
+     "note": "O mais jogado da semana",
+     "news": ""
+    },
+    "fr": {
+     "description": "Parcours des forêts enneigées et guide ensemble une meute de loups.",
+     "why": "Mène ta meute à travers les forêts enneigées.",
+     "note": "Le plus joué cette semaine",
+     "news": ""
+    },
+    "de": {
+     "description": "Zieh durch verschneite Wälder und führe gemeinsam ein Wolfsrudel.",
+     "why": "Führe dein Rudel durch verschneite Wälder.",
+     "note": "Diese Woche am meisten gespielt",
+     "news": ""
+    },
+    "it": {
+     "description": "Viaggia tra foreste innevate e guida insieme un branco di lupi.",
+     "why": "Guida il tuo branco tra foreste innevate.",
+     "note": "Il più giocato della settimana",
+     "news": ""
+    },
+    "bg": {
+     "description": "Пътувай през заснежени гори и води заедно глутница вълци.",
+     "why": "Води своята глутница през заснежени гори.",
+     "note": "Най-играната тази седмица",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "bear",
+   "name": "Bear Simulator Family 3D",
+   "order": 4,
+   "visible": true,
+   "badge": null,
+   "icon": "/assets/site/games/bear-icon.webp",
+   "cover": "/assets/site/games/bear-cover.webp",
+   "shots": [
+    "/assets/site/games/bear-shot1.webp",
+    "/assets/site/games/bear-shot2.webp",
+    "/assets/site/games/bear-shot3.webp",
+    "/assets/site/games/bear-shot4.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.bear.simulator.animal.family",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/bear-simulator-family-3d/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Explore a wild open world, raise bear cubs, complete quests, and become the strongest bear.",
+     "why": "Raise cubs and become the strongest bear in the forest.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Исследуй дикий открытый мир, расти медвежат, выполняй задания и стань самым сильным медведем.",
+     "why": "Расти медвежат и стань самым сильным медведем в лесу.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Explora un mundo abierto salvaje, cría oseznos, cumple misiones y conviértete en el oso más fuerte.",
+     "why": "Cría oseznos y conviértete en el oso más fuerte del bosque.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Explore um mundo aberto selvagem, crie filhotes de urso, cumpra missões e torne-se o urso mais forte.",
+     "why": "Crie filhotes e torne-se o urso mais forte da floresta.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Explore un monde ouvert sauvage, élève tes oursons, accomplis des quêtes et deviens l’ours le plus fort.",
+     "why": "Élève tes oursons et deviens l’ours le plus fort de la forêt.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Erkunde eine wilde offene Welt, zieh Bärenjunge groß, erfülle Aufgaben und werde der stärkste Bär.",
+     "why": "Zieh Bärenjunge groß und werde der stärkste Bär im Wald.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Esplora un mondo aperto selvaggio, cresci i tuoi cuccioli, completa missioni e diventa l’orso più forte.",
+     "why": "Cresci i cuccioli e diventa l’orso più forte della foresta.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Изследвай див отворен свят, отглеждай мечета, изпълнявай мисии и стани най-силната мечка.",
+     "why": "Отгледай мечета и стани най-силната мечка в гората.",
+     "note": "",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "snow-leopard",
+   "name": "Snow Leopard Family Simulator",
+   "order": 5,
+   "visible": true,
+   "badge": null,
+   "icon": "/assets/site/games/snow-leopard-icon.webp",
+   "cover": "/assets/site/games/snow-leopard-cover.webp",
+   "shots": [
+    "/assets/site/games/snow-leopard-shot1.webp",
+    "/assets/site/games/snow-leopard-shot2.webp",
+    "/assets/site/games/snow-leopard-shot3.webp",
+    "/assets/site/games/snow-leopard-shot4.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.snow.leopard.family.simulator",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/snow-leopard-family-simulator/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Raise a snow leopard family, explore mountains, complete quests, and survive.",
+     "why": "High mountains, quests and a snow leopard family.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Расти семью снежных барсов, исследуй горы, выполняй задания и выживай.",
+     "why": "Высокие горы, задания и семья снежных барсов.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Cría una familia de leopardos de las nieves, explora montañas, cumple misiones y sobrevive.",
+     "why": "Altas montañas, misiones y una familia de leopardos de las nieves.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Crie uma família de leopardos-das-neves, explore montanhas, cumpra missões e sobreviva.",
+     "why": "Montanhas altas, missões e uma família de leopardos-das-neves.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Élève une famille de léopards des neiges, explore les montagnes, accomplis des quêtes et survis.",
+     "why": "Hautes montagnes, quêtes et une famille de léopards des neiges.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Zieh eine Schneeleopardenfamilie groß, erkunde Berge, erfülle Aufgaben und überlebe.",
+     "why": "Hohe Berge, Aufgaben und eine Schneeleopardenfamilie.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Cresci una famiglia di leopardi delle nevi, esplora le montagne, completa missioni e sopravvivi.",
+     "why": "Alte montagne, missioni e una famiglia di leopardi delle nevi.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Отгледай семейство снежни леопарди, изследвай планини, изпълнявай мисии и оцелей.",
+     "why": "Високи планини, мисии и семейство снежни леопарди.",
+     "note": "",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "horse",
+   "name": "Wild Horse Simulator Family 3D",
+   "order": 6,
+   "visible": true,
+   "badge": null,
+   "icon": "/assets/site/games/horse-icon.webp",
+   "cover": "/assets/site/games/horse-cover.webp",
+   "shots": [
+    "/assets/site/games/horse-shot1.webp",
+    "/assets/site/games/horse-shot2.webp",
+    "/assets/site/games/horse-shot3.webp",
+    "/assets/site/games/horse-shot4.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=magic.horse.simulator.free.sim.games.kids",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Build your wild horse family, raise foals, survive in the forest, and explore a bright open wilderness.",
+     "why": "Gather a herd and raise foals in a bright open world.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Собери семью диких лошадей, расти жеребят, выживай в лесу и исследуй яркий открытый мир.",
+     "why": "Собери табун и расти жеребят в ярком открытом мире.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Forma tu familia de caballos salvajes, cría potros, sobrevive en el bosque y explora un mundo abierto lleno de color.",
+     "why": "Reúne una manada y cría potros en un mundo abierto lleno de color.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Forme sua família de cavalos selvagens, crie potros, sobreviva na floresta e explore um mundo aberto cheio de cor.",
+     "why": "Reúna uma manada e crie potros em um mundo aberto cheio de cor.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Fonde ta famille de chevaux sauvages, élève des poulains, survis en forêt et explore un monde ouvert lumineux.",
+     "why": "Rassemble un troupeau et élève des poulains dans un monde ouvert lumineux.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Gründe deine Wildpferdefamilie, zieh Fohlen groß, überlebe im Wald und erkunde eine farbenfrohe offene Welt.",
+     "why": "Sammle eine Herde und zieh Fohlen in einer farbenfrohen offenen Welt groß.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Crea la tua famiglia di cavalli selvaggi, cresci i puledri, sopravvivi nella foresta ed esplora un mondo aperto pieno di colori.",
+     "why": "Raduna una mandria e cresci i puledri in un mondo aperto pieno di colori.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Създай семейство диви коне, отглеждай жребчета, оцелей в гората и изследвай цветен отворен свят.",
+     "why": "Събери стадо и отгледай жребчета в цветен отворен свят.",
+     "note": "",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "fox",
+   "name": "Fox Family Simulator",
+   "order": 7,
+   "visible": true,
+   "badge": null,
+   "icon": "/assets/site/games/fox-icon.webp",
+   "cover": "/assets/site/games/fox-cover.webp",
+   "shots": [
+    "/assets/site/games/fox-shot1.webp",
+    "/assets/site/games/fox-shot2.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.fox.family.simulator",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/fox-family-simulator/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Explore autumn forests and raise a fox family through the wild.",
+     "why": "Golden autumn forests and a fox family to protect.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Исследуй осенние леса и вырасти лисью семью в дикой природе.",
+     "why": "Золотой осенний лес и лисья семья, которую надо защитить.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Explora bosques otoñales y cría una familia de zorros en plena naturaleza.",
+     "why": "Bosques dorados de otoño y una familia de zorros que proteger.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Explore florestas de outono e crie uma família de raposas na natureza.",
+     "why": "Florestas douradas de outono e uma família de raposas para proteger.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Explore les forêts d’automne et élève une famille de renards en pleine nature.",
+     "why": "Forêts dorées d’automne et une famille de renards à protéger.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Erkunde herbstliche Wälder und zieh eine Fuchsfamilie in der Wildnis groß.",
+     "why": "Goldene Herbstwälder und eine Fuchsfamilie, die du beschützt.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Esplora foreste autunnali e cresci una famiglia di volpi nella natura.",
+     "why": "Foreste dorate d’autunno e una famiglia di volpi da proteggere.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Изследвай есенни гори и отгледай семейство лисици сред дивата природа.",
+     "why": "Златни есенни гори и семейство лисици, което да пазиш.",
+     "note": "",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "winter-tiger",
+   "name": "Winter Tiger Family Simulator",
+   "order": 8,
+   "visible": false,
+   "badge": null,
+   "icon": "/assets/site/games/winter-tiger-icon.webp",
+   "cover": "/assets/site/games/winter-tiger-cover.webp",
+   "shots": [],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.winter.tiger.family.simulator",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/winter-tiger-family-simulator/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Guide a tiger family through snowy forests and mountain light.",
+     "why": "A tiger family in snowy forests and mountain light.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Веди семью тигров через снежные леса и горы.",
+     "why": "Семья тигров среди снежных лесов и гор.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Guía a una familia de tigres por bosques nevados y la luz de las montañas.",
+     "why": "Una familia de tigres entre bosques nevados y montañas.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Guie uma família de tigres por florestas nevadas e pela luz das montanhas.",
+     "why": "Uma família de tigres entre florestas nevadas e montanhas.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Guide une famille de tigres à travers les forêts enneigées et la lumière des montagnes.",
+     "why": "Une famille de tigres entre forêts enneigées et montagnes.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Führe eine Tigerfamilie durch verschneite Wälder und Bergeslicht.",
+     "why": "Eine Tigerfamilie in verschneiten Wäldern und Bergen.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Guida una famiglia di tigri tra foreste innevate e la luce delle montagne.",
+     "why": "Una famiglia di tigri tra foreste innevate e montagne.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Води семейство тигри през заснежени гори и планинска светлина.",
+     "why": "Семейство тигри сред заснежени гори и планини.",
+     "note": "",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "panther",
+   "name": "Panther Family Simulator",
+   "order": 9,
+   "visible": true,
+   "badge": null,
+   "icon": "/assets/site/games/panther-icon.webp",
+   "cover": "/assets/site/games/panther-cover.webp",
+   "shots": [
+    "/assets/site/games/panther-shot1.webp",
+    "/assets/site/games/panther-shot2.webp",
+    "/assets/site/games/panther-shot3.webp",
+    "/assets/site/games/panther-shot4.webp"
+   ],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=unimix.studio.panther.family.simulator",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/panther-family-simulator/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "Roam moonlit jungle paths and protect a panther family.",
+     "why": "Moonlit jungle and a panther family to protect.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Броди по джунглям под луной и защищай семью пантер.",
+     "why": "Джунгли под луной и семья пантер.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Recorre senderos de la selva bajo la luna y protege a una familia de panteras.",
+     "why": "Selva bajo la luna y una familia de panteras que proteger.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Percorra trilhas da selva sob a lua e proteja uma família de panteras.",
+     "why": "Selva sob a lua e uma família de panteras para proteger.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Parcours les sentiers de la jungle au clair de lune et protège une famille de panthères.",
+     "why": "Jungle au clair de lune et une famille de panthères à protéger.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Streife über mondbeschienene Dschungelpfade und beschütze eine Pantherfamilie.",
+     "why": "Mondbeschienener Dschungel und eine Pantherfamilie, die du beschützt.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Percorri sentieri della giungla al chiaro di luna e proteggi una famiglia di pantere.",
+     "why": "Giungla al chiaro di luna e una famiglia di pantere da proteggere.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Броди по озарени от луната пътеки в джунглата и пази семейство пантери.",
+     "why": "Джунгла под луната и семейство пантери, което да пазиш.",
+     "note": "",
+     "news": ""
+    }
+   }
+  },
+  {
+   "slug": "cyberbeat",
+   "name": "Cyberbeat",
+   "order": 10,
+   "visible": true,
+   "badge": null,
+   "icon": "/assets/site/games/cyberbeat-icon.webp",
+   "cover": "/assets/site/games/cyberbeat-cover.webp",
+   "shots": [],
+   "stores": {
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.skillapp.cyberbeat",
+    "appStore": null,
+    "ruStore": null,
+    "appGallery": null,
+    "amazon": null,
+    "web": null
+   },
+   "privacyUrl": "/cyberbeat/privacy-policy/",
+   "texts": {
+    "en": {
+     "description": "A neon cube rides a road cut to the music. Dash, jump and switch colour across nine original tracks, in Normal or Hard mode.",
+     "why": "A rhythm runner on the beat of nine original tracks.",
+     "note": "",
+     "news": ""
+    },
+    "ru": {
+     "description": "Неоновый куб мчится по дороге в такт музыке. Прыгай, уклоняйся и меняй цвет на девяти своих треках, в обычном и сложном режиме.",
+     "why": "Ритм-раннер в такт девяти оригинальным трекам.",
+     "note": "",
+     "news": ""
+    },
+    "es": {
+     "description": "Un cubo de neón corre por una carretera al ritmo de la música. Esquiva, salta y cambia de color en nueve temas originales, en modo Normal o Difícil.",
+     "why": "Un runner rítmico al compás de nueve temas originales.",
+     "note": "",
+     "news": ""
+    },
+    "pt": {
+     "description": "Um cubo neon corre por uma estrada no ritmo da música. Desvie, pule e troque de cor em nove faixas originais, no modo Normal ou Difícil.",
+     "why": "Um runner rítmico no compasso de nove faixas originais.",
+     "note": "",
+     "news": ""
+    },
+    "fr": {
+     "description": "Un cube néon file sur une route au rythme de la musique. Esquive, saute et change de couleur sur neuf morceaux originaux, en mode Normal ou Difficile.",
+     "why": "Un runner rythmique sur neuf morceaux originaux.",
+     "note": "",
+     "news": ""
+    },
+    "de": {
+     "description": "Ein Neon-Würfel rast im Takt der Musik über die Straße. Weiche aus, springe und wechsle die Farbe in neun Original-Tracks, im Modus Normal oder Schwer.",
+     "why": "Ein Rhythmus-Runner im Takt von neun Original-Tracks.",
+     "note": "",
+     "news": ""
+    },
+    "it": {
+     "description": "Un cubo al neon corre su una strada a ritmo di musica. Schiva, salta e cambia colore su nove brani originali, in modalità Normale o Difficile.",
+     "why": "Un runner ritmico sulle note di nove brani originali.",
+     "note": "",
+     "news": ""
+    },
+    "bg": {
+     "description": "Неонов куб се носи по път в ритъма на музиката. Избягвай, скачай и сменяй цвета си в девет оригинални парчета, в режим Нормален или Труден.",
+     "why": "Ритъм-раннър под звуците на девет оригинални парчета.",
+     "note": "",
+     "news": ""
+    }
+   }
+  }
+ ]
+}
