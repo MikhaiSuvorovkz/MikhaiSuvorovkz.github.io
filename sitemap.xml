@@ -9,5 +9,6 @@ permalink: /sitemap.xml
 {%- for g in games %}
 <url><loc>https://haenphi.com/{{ g.slug }}/</loc></url>
 {%- endfor %}
+<url><loc>https://haenphi.com/partners/</loc></url>
 <url><loc>https://haenphi.com/privacy/</loc></url>
 </urlset>

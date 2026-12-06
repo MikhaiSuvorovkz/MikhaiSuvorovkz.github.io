@@ -14,6 +14,7 @@
   {%- assign ptitle = page.title | default: "Haenphi | Animal family simulator games" -%}
   {%- assign pdesc = site.data.i18n.ui.en.lead -%}
   {%- assign pimage = "/assets/site/og.jpg" -%}
+  {%- if page.kind == "partners" %}{% assign pdesc = site.data.i18n.ui.en.p_sub %}{% endif -%}
   {%- assign purl = page.url -%}
 {%- endif -%}
 <title>{{ ptitle }}</title>

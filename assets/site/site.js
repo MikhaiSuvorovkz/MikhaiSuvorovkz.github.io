@@ -77,6 +77,10 @@
       effects: Array.isArray(look.effects) ? look.effects : [],
       logoUrl: safeUrl(look.logoUrl) ? look.logoUrl : '/assets/site/logo-96.png',
       faviconUrl: safeUrl(look.faviconUrl) ? look.faviconUrl : '',
+      heroGame: (s.home && typeof s.home.heroGame === 'string') ? s.home.heroGame : (BASE_SITE.heroGame || ''),
+      partnersEmail: c.partnersEmail || pick(c.email, BASE_SITE.email),
+      partnerApi: BASE_SITE.partnerApi || '/client-api/site/partner-request',
+      soonCard: !(s.partners && s.partners.soonCard === false),
       navContacts: f.contacts !== false,
       footerPrivacy: f.privacy !== false
     };
@@ -145,7 +149,8 @@
   function headerHtml() {
     var home = HP.page === 'home';
     var nav = '<a class="navlink" href="' + (home ? '#games' : '/' + langQs() + '#games') + '">' + esc(t('navGames')) + '</a>' +
-      (SITE.navContacts ? '<a class="navlink" href="#contacts">' + esc(t('navContacts')) + '</a>' : '');
+      (SITE.navContacts ? '<a class="navlink" href="#contacts">' + esc(t('navContacts')) + '</a>' : '') +
+      '<a class="navlink" href="/partners/' + langQs() + '">' + esc(t('pubs')) + '</a>';
     var cur = LANGS.filter(function (l) { return l[0] === lang; })[0];
     var menu = LANGS.map(function (l) {
       return '<button type="button" role="menuitemradio" aria-checked="' + (l[0] === lang) + '" class="lgi' + (l[0] === lang ? ' on' : '') + '" data-lang="' + l[0] + '"><span>' + esc(l[1]) + '</span><small>' + l[0].toUpperCase() + '</small></button>';
@@ -229,7 +234,7 @@
   /* ---------- contacts and footer ---------- */
   function contactsHtml() {
     var links = '';
-    if (SITE.email && SITE.showEmail) links += '<a class="social" href="mailto:' + esc(SITE.email) + '">' + ico('mail') + esc(SITE.email) + '</a>';
+    if (SITE.email && SITE.showEmail) links += '<a class="social" href="mailto:' + esc(SITE.email) + '" data-mail="' + esc(SITE.email) + '">' + ico('mail') + esc(SITE.email) + '</a>';
     (SITE.socials || []).forEach(function (s) {
       if (!s || s.on === false || !SOCIALS[s.kind] || !/^https:\/\//i.test(s.url || '')) return;
       links += '<a class="social" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + ico(s.kind) + SOCIALS[s.kind] + '</a>';
@@ -241,19 +246,21 @@
       '<h2 class="h-font rv sec-title" style="font-size:44px">' + esc(t('contactsTitle')) + '</h2>' +
       '<p class="contacts-lead">' + esc(t('contactsLead')) + '</p>' +
       '<div class="socials">' + links + '</div>' +
-      '<div class="foot"><p>© ' + new Date().getFullYear() + ' Haenphi</p><nav><a href="/' + langQs() + '#games">' + esc(t('navGames')) + '</a>' + (SITE.footerPrivacy ? '<a href="/privacy/' + langQs() + '">' + esc(t('privacy')) + '</a>' : '') + '</nav></div>' +
+      '<div class="foot"><p>© ' + new Date().getFullYear() + ' Haenphi</p><nav><a href="/' + langQs() + '#games">' + esc(t('navGames')) + '</a><a href="/partners/' + langQs() + '">' + esc(t('pubs')) + '</a>' + (SITE.footerPrivacy ? '<a href="/privacy/' + langQs() + '">' + esc(t('privacy')) + '</a>' : '') + '</nav></div>' +
       '</div></section>';
   }
 
   /* ---------- pages ---------- */
   function renderHome() {
     var list = games();
-    var heroGame = list.filter(function (g) { return g.badge === 'new'; })[0] || list[0];
+    var heroGame = (SITE.heroGame && findGame(SITE.heroGame)) || list.filter(function (g) { return g.badge === 'new'; })[0] || list[0];
+    var heroImg = heroGame ? ((heroGame.slug === 'deer' && '/assets/site/hero.webp') || (heroGame.shots && heroGame.shots[0]) || heroGame.cover) : '/assets/site/hero.webp';
     var feat = list.filter(function (g) { return g.badge; });
     var rest = list.filter(function (g) { return !g.badge; });
-    var heroBadge = heroGame && heroGame.badge ? '<span class="badge b-' + heroGame.badge + ' static" style="animation:rise .7s ease both">' + ico(heroGame.badge) + BADGE_TEXT[heroGame.badge] + ' · ' + esc(shortName(heroGame.name)) + '</span>' : '';
-    var heroCta = heroGame && heroGame.stores && heroGame.stores.googlePlay ? '<a class="cta gold" href="' + esc(heroGame.stores.googlePlay) + '" target="_blank" rel="noopener">' + ico('play') + esc(t('playNew')) + '</a>' : '';
-    var html = '<section class="hero" id="top"><img class="hero-img" src="/assets/site/hero.webp" alt="" fetchpriority="high"><div class="hero-shade"></div>' + fliesHtml() +
+    var heroBadge = heroGame && heroGame.badge ? '<span class="badge b-' + heroGame.badge + ' static" style="animation:rise .7s ease both">' + ico(heroGame.badge) + BADGE_TEXT[heroGame.badge] + ' · ' + esc(shortName(heroGame.name)) + '</span>' :
+      (heroGame ? '<span class="badge static hero-name" style="animation:rise .7s ease both">' + esc(shortName(heroGame.name)) + '</span>' : '');
+    var heroCta = heroGame && heroGame.stores && heroGame.stores.googlePlay ? '<a class="cta gold" href="' + esc(heroGame.stores.googlePlay) + '" target="_blank" rel="noopener">' + ico('play') + esc(t(heroGame.badge === 'new' ? 'playNew' : 'playNow')) + '</a>' : '';
+    var html = '<section class="hero" id="top"><img class="hero-img" src="' + esc(heroImg) + '" alt="" fetchpriority="high"><div class="hero-shade"></div>' + fliesHtml() +
       headerHtml() +
       '<div class="wrap hero-body">' + heroBadge +
       '<h1 class="h-font hero-title">' + esc(t('title')) + '</h1>' +
@@ -313,6 +320,106 @@
       '<div class="hero-ctas"><a class="cta gold" href="/' + langQs() + '#games">' + esc(t('allGames')) + '</a></div></div></section>';
   }
 
+  /* ---------- for publishers: /partners/ ---------- */
+  function webGames() { return games().filter(function (g) { return g.stores && /^https:\/\//i.test(g.stores.web || ''); }); }
+  function renderPartners() {
+    var list = webGames();
+    var cards = list.map(function (g, i) {
+      return '<div class="gcard" style="animation-delay:' + (i * 0.08).toFixed(2) + 's">' +
+        '<span class="gart"><img src="' + esc(g.cover) + '" alt="" loading="lazy" width="1024" height="500"></span>' +
+        '<span class="gbody"><img class="gicon" src="' + esc(g.icon) + '" alt="" loading="lazy" width="76" height="76"><span class="gname">' + esc(g.name) + '</span>' +
+        '<span class="chips"><span>' + esc(t('p_land')) + '</span><span>' + esc(t('p_adsRem')) + '</span><span>' + esc(t('p_cpRem')) + '</span></span></span>' +
+        '<div class="gstores"><a class="store main" href="' + esc(g.stores.web) + '" target="_blank" rel="noopener">' + ico('play') + esc(t('p_play')) + '</a>' +
+        '<button type="button" class="store" data-embed="' + esc(g.slug) + '">Embed</button>' +
+        '<button type="button" class="store" data-pform="' + esc(g.slug) + '">' + esc(t('p_req')) + '</button></div></div>';
+    }).join('');
+    if (SITE.soonCard || !list.length) {
+      cards += '<div class="gcard soon' + (list.length ? '' : ' wide') + '"><div class="soon-body"><p class="gname">' + esc(t('p_soonH')) + '</p><p class="gwhy">' + esc(t('p_soonP')) + '</p>' +
+        '<button type="button" class="cta gold" data-pform="">' + ico('mail') + esc(t('p_contact')) + '</button></div></div>';
+    }
+    var chips = list.length ? [list.length + ' ' + t(list.length === 1 ? 'p_game1' : 'p_gameN'), t('p_s2'), t('p_s3'), t('p_s4'), t('p_s5')] : [t('p_s0'), t('p_s4'), t('p_s5')];
+    app.innerHTML = '<section class="ghero" id="top"><img class="hero-img" src="/assets/site/games/wolf-shot1.webp" alt=""><div class="hero-shade"></div>' + headerHtml() +
+      '<div class="wrap ghero-body"><span class="badge static b-new">' + ico('new') + esc(t('pubs')) + '</span>' +
+      '<h1 class="h-font">' + esc(t('p_h1')) + '</h1><p class="hero-lead">' + esc(t('p_sub')) + '</p>' +
+      '<div class="chips light">' + chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
+      '<div class="hero-ctas"><button type="button" class="cta gold" data-pform="">' + ico('mail') + esc(t('p_writeBtn')) + '</button>' +
+      '<a class="cta glass" href="/' + langQs() + '#games">' + ico('back') + esc(t('back')) + '</a></div></div></section>' +
+      '<section class="games" id="games">' + floatersHtml() + '<div class="wrap stack"><div class="grid-all">' + cards + '</div>' +
+      '<div class="card pcta"><div><h2 class="h-font">' + esc(t('p_ctaH')) + '</h2><p class="muted">' + esc(t('p_ctaP')) + '</p></div>' +
+      '<div class="pcta-act"><button type="button" class="cta gold" data-pform="">' + ico('mail') + esc(t('p_writeBtn')) + '</button>' +
+      (SITE.partnersEmail ? '<p class="small">' + esc(t('p_orDirect')) + ' <a href="mailto:' + esc(SITE.partnersEmail) + '" data-mail="' + esc(SITE.partnersEmail) + '" style="font-weight:700">' + esc(SITE.partnersEmail) + '</a>' + telegramLink() + '</p>' : '') +
+      '</div></div></div></section>' + contactsHtml();
+  }
+  function telegramLink() {
+    var tg = (SITE.socials || []).filter(function (s) { return s && s.kind === 'telegram' && s.on !== false && /^https:\/\//i.test(s.url || ''); })[0];
+    return tg ? ' · <a href="' + esc(tg.url) + '" target="_blank" rel="noopener" style="font-weight:700">Telegram</a>' : '';
+  }
+  function mailModal(addr) {
+    openModal('<div class="dlg-body" style="padding-top:30px"><div class="dlg-head" style="align-items:center"><span class="mailico">' + ico('mail') + '</span><h3 class="h-font">' + esc(t('mailTitle')) + '</h3></div>' +
+      '<p class="muted">' + esc(t('mailLead')) + '</p>' +
+      '<div class="linkrow"><span class="mailaddr">' + esc(addr) + '</span><button type="button" class="copybtn" data-copy="' + esc(addr) + '" data-copy-label="p_copy">' + esc(t('p_copy')) + '</button></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="store main" href="mailto:' + esc(addr) + '">' + ico('mail') + esc(t('writeEmail')) + '</a>' +
+      (HP.page !== 'partners' ? '<a class="store" href="/partners/' + langQs() + '">' + esc(t('pubs')) + '</a>' : '') + '</div></div>', t('mailTitle'));
+  }
+  function formModal(slug) {
+    var g = slug ? findGame(slug) : null;
+    var checks = g ? '' : '<fieldset class="fset"><legend>' + esc(t('p_fGames')) + '</legend><div class="chkgrid">' + games().map(function (x) {
+      return '<label class="chk"><input type="checkbox" name="games" value="' + esc(x.name) + '"><img src="' + esc(x.icon) + '" alt="" width="28" height="28"><span>' + esc(x.name) + '</span></label>';
+    }).join('') + '</div><p class="small">' + esc(t('p_gamesHint')) + '</p></fieldset>';
+    var needs = '<fieldset class="fset"><legend>' + esc(t('p_fNeed')) + '</legend><div class="chkgrid">' + ['n1', 'n2', 'n3', 'n4', 'n5'].map(function (k) {
+      return '<label class="chk"><input type="checkbox" name="needs" value="' + esc(t('p_' + k)) + '"><span>' + esc(t('p_' + k)) + '</span></label>';
+    }).join('') + '</div></fieldset>';
+    openModal('<form class="dlg-body pform" style="padding-top:30px" novalidate' + (g ? ' data-game="' + esc(g.name) + '"' : '') + '>' +
+      (g ? '<div class="dlg-head" style="align-items:center"><img class="gicon" src="' + esc(g.icon) + '" alt="" style="margin-top:0;width:64px;height:64px"><div><h3 class="h-font" style="padding:0">' + esc(g.name) + '</h3><p class="small">by Haenphi</p></div></div>' : '') +
+      '<h3 class="h-font">' + esc(t(g ? 'p_mReq' : 'p_mContact')) + '</h3><p class="muted">' + esc(t('p_formP')) + '</p>' +
+      '<label class="fld">' + esc(t('p_fName')) + '<input name="name" autocomplete="name" maxlength="120" required></label>' +
+      '<label class="fld">Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
+      '<label class="fld">' + esc(t('p_fCompany')) + '<input name="company" autocomplete="organization" maxlength="200"></label>' +
+      '<input name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">' +
+      checks + needs +
+      '<label class="fld">' + esc(t('p_fMsg')) + '<textarea name="message" rows="4" maxlength="3000"></textarea></label>' +
+      '<p class="ferr" role="alert" hidden></p>' +
+      '<button type="submit" class="cta gold" style="align-self:flex-start">' + esc(t('p_send')) + '</button>' +
+      (SITE.partnersEmail ? '<div class="linkrow"><span class="small" style="font-size:14px">' + esc(t('p_orDirect')) + '</span><span class="mailaddr">' + esc(SITE.partnersEmail) + '</span><button type="button" class="copybtn" data-copy="' + esc(SITE.partnersEmail) + '" data-copy-label="p_copy">' + esc(t('p_copy')) + '</button>' + telegramLink() + '</div>' : '') +
+      '</form>', t(g ? 'p_mReq' : 'p_mContact'));
+  }
+  function sentModal(textKey) {
+    openModal('<div class="dlg-body" style="padding-top:30px;align-items:flex-start"><span class="mailico ok">✓</span><h3 class="h-font">' + esc(t('p_sentH')) + '</h3><p class="muted">' + esc(t(textKey)) + '</p>' +
+      '<button type="button" class="cta gold" data-close>' + esc(t('p_done')) + '</button></div>', t('p_sentH'));
+  }
+  function submitForm(form) {
+    var err = form.querySelector('.ferr');
+    var val = function (n) { var f = form.elements[n]; return f ? String(f.value || '').trim() : ''; };
+    var all = function (n) { return Array.prototype.slice.call(form.querySelectorAll('input[name="' + n + '"]:checked')).map(function (i) { return i.value; }); };
+    var data = { name: val('name'), email: val('email'), company: val('company'), message: val('message'), website: val('website'), lang: lang,
+      games: form.getAttribute('data-game') ? [form.getAttribute('data-game')] : all('games'), needs: all('needs') };
+    if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { err.textContent = t('p_needEmail'); err.hidden = false; return; }
+    err.hidden = true;
+    var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    var viaMail = function () {
+      var body = [data.name + (data.company ? ' (' + data.company + ')' : ''), data.email, '',
+        data.games.length ? 'Games: ' + data.games.join(', ') : '', data.needs.length ? 'Needs: ' + data.needs.join(', ') : '', '', data.message].join('\n').replace(/\n{3,}/g, '\n\n');
+      location.href = 'mailto:' + SITE.partnersEmail + '?subject=' + encodeURIComponent('Haenphi: request from ' + data.name) + '&body=' + encodeURIComponent(body);
+      sentModal('p_mailOpened');
+    };
+    if (!window.fetch || !SITE.partnerApi) return viaMail();
+    fetch(SITE.partnerApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit' })
+      .then(function (r) {
+        if (r.ok) return sentModal('p_sentP');
+        if (r.status === 400) return r.json().then(function (j) { err.textContent = (j && j.message) || t('p_needEmail'); err.hidden = false; btn.disabled = false; }, function () { viaMail(); });
+        viaMail();
+      }, viaMail);
+  }
+  function embedModal(slug) {
+    var g = findGame(slug);
+    if (!g || !g.stores || !g.stores.web) return;
+    var code = '<iframe src="' + g.stores.web + '" width="960" height="600" allow="fullscreen; autoplay"></iframe>';
+    openModal('<div class="dlg-body" style="padding-top:30px"><div class="dlg-head" style="align-items:center"><img class="gicon" src="' + esc(g.icon) + '" alt="" style="margin-top:0;width:64px;height:64px"><h3 class="h-font">' + esc(t('p_mEmbed')) + '</h3></div>' +
+      '<p class="muted">' + esc(t('p_embP')) + '</p><pre class="code">' + esc(code) + '</pre>' +
+      '<button type="button" class="copybtn" style="align-self:flex-start" data-copy="' + esc(code) + '" data-copy-label="p_copyCode">' + esc(t('p_copyCode')) + '</button>' +
+      '<p class="small">' + esc(t('p_embNeed')) + ' <button type="button" class="linkbtn" data-pform="' + esc(g.slug) + '">' + esc(t('p_contact')) + '</button></p></div>', t('p_mEmbed'));
+  }
+
   /* ---------- modal ---------- */
   function openModal(html, label) {
     closeModal();
@@ -352,7 +459,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-open],[data-lang],#langbtn,[data-close],[data-tabto],[data-copy],[data-zoom]');
+    var el = e.target.closest('[data-open],[data-lang],#langbtn,[data-close],[data-tabto],[data-copy],[data-zoom],[data-mail],[data-pform],[data-embed]');
     var menu = document.getElementById('langmenu');
     if (menu && !menu.hidden && (!el || el.id !== 'langbtn')) { menu.hidden = true; document.getElementById('langbtn').setAttribute('aria-expanded', 'false'); }
     if (modalEl && e.target.closest('.modal') && !e.target.closest('.dialog') && !e.target.closest('[data-close]')) { closeModal(); return; }
@@ -370,15 +477,28 @@
       var to = el.getAttribute('data-tabto');
       modalEl.querySelectorAll('[data-tabto]').forEach(function (b) { b.classList.toggle('on', b === el); });
       modalEl.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== to; });
+    } else if (el.hasAttribute('data-mail')) {
+      e.preventDefault();
+      mailModal(el.getAttribute('data-mail'));
+    } else if (el.hasAttribute('data-pform')) {
+      formModal(el.getAttribute('data-pform'));
+    } else if (el.hasAttribute('data-embed')) {
+      embedModal(el.getAttribute('data-embed'));
     } else if (el.hasAttribute('data-copy')) {
-      var text = el.getAttribute('data-copy');
-      var done = function () { el.textContent = t('copied'); setTimeout(function () { el.textContent = t('copyLink'); }, 1600); };
+      var text = el.getAttribute('data-copy'), back = t(el.getAttribute('data-copy-label') || 'copyLink');
+      var done = function () { el.textContent = t('copied'); setTimeout(function () { el.textContent = back; }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
     } else if (el.hasAttribute('data-zoom')) {
       openModal('<div class="zoom"><img src="' + esc(el.getAttribute('data-zoom')) + '" alt=""></div>', t('screens'));
       modalEl.querySelector('.dialog').style.background = 'transparent';
       modalEl.querySelector('.mwrap').style.maxWidth = '1100px';
     }
+  });
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest('.pform');
+    if (!form) return;
+    e.preventDefault();
+    submitForm(form);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
@@ -398,6 +518,7 @@
     applyStatic();
     if (HP.page === 'game') renderGame();
     else if (HP.page === 'privacy') renderPrivacy();
+    else if (HP.page === 'partners') renderPartners();
     else if (HP.page === 'notfound') renderNotFound();
     else renderHome();
     /* Not inside a frame (the admin's preview): there scrollIntoView would scroll the admin page too. */

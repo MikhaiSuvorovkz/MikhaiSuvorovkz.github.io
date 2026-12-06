@@ -253,3 +253,42 @@ body.locked{overflow:hidden}
  *,*::before,*::after{animation:none !important;transition:none !important}
  .totop{opacity:1;pointer-events:auto}
 }
+
+/* hero badge for a game without a badge */
+.hero-name{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+
+/* for publishers */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:700;color:#33403A;background:#F6F1E6;border-radius:999px;padding:5px 10px}
+.chips.light span{font-size:14px;color:#FFFFFF;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;backdrop-filter:blur(6px)}
+.gcard.soon{background:linear-gradient(160deg,#FFF8E6,#FFFFFF);border:2px dashed #E6D7B0;box-shadow:none;justify-content:center}
+.soon-body{padding:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pcta{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.pcta>div:first-child{flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px}
+.pcta-act{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+button.store{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.mailico{width:52px;height:52px;border-radius:16px;background:#FFF3D1;color:#14261E;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.mailico .ico{width:24px;height:24px}
+.mailico.ok{background:#DFF3E7;color:#1F7A52}
+.mailaddr{font-weight:800;flex:1;min-width:160px;word-break:break-all}
+.pform{gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.fld input,.fld textarea{font:inherit;font-weight:400;font-size:16px;border:1px solid #D9D2C2;border-radius:12px;padding:12px 14px;background:#FFFFFF;color:#14261E}
+.fld input:focus,.fld textarea:focus{outline:3px solid #F3C969;outline-offset:1px;border-color:#14261E}
+.fset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fset legend{font-weight:700;font-size:14px;padding:0;margin-bottom:8px}
+.chkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.chk{display:flex;align-items:center;gap:10px;border:1px solid #E5DECF;border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14.5px;font-weight:600;min-height:46px}
+.chk:hover{border-color:#14261E}
+.chk input{width:18px;height:18px;accent-color:#1F5C45;flex:none;margin:0}
+.chk:has(input:checked){background:#FFF3D1;border-color:#E9C25C}
+.chk img{border-radius:8px;flex:none}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ferr{color:#B3261E;font-weight:700;font-size:14px}
+.code{white-space:pre-wrap;word-break:break-all;background:#14261E;color:#F6F1E6;border-radius:14px;padding:14px 16px;font-size:13px;margin:0}
+.linkbtn{font:inherit;font-weight:700;color:#1F5C45;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.cta[disabled]{opacity:.6;cursor:wait}
+.gcard.soon.wide{grid-column:1/-1}
+.gcard.soon.wide .soon-body{padding:36px 40px}
+.gcard.soon.wide .gname{font-size:26px}
+.gcard.soon.wide .gwhy{font-size:17px;max-width:640px}
