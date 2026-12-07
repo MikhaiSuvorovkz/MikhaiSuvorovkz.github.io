@@ -79,6 +79,7 @@
       logoUrl: safeUrl(look.logoUrl) ? look.logoUrl : '/assets/site/logo-96.png',
       faviconUrl: safeUrl(look.faviconUrl) ? look.faviconUrl : '',
       heroGame: (s.home && typeof s.home.heroGame === 'string') ? s.home.heroGame : (BASE_SITE.heroGame || ''),
+      heroImage: (s.home && safeUrl(s.home.heroImage)) ? s.home.heroImage : '',
       partnersEmail: c.partnersEmail || pick(c.email, BASE_SITE.email),
       partnerApi: BASE_SITE.partnerApi || '/client-api/site/partner-request',
       contactApi: BASE_SITE.contactApi || '/client-api/site/contact',
@@ -264,7 +265,7 @@
   function renderHome() {
     var list = games();
     var heroGame = (SITE.heroGame && findGame(SITE.heroGame)) || list.filter(function (g) { return g.badge === 'new'; })[0] || list[0];
-    var heroImg = heroGame ? ((heroGame.slug === 'deer' && '/assets/site/hero.webp') || (heroGame.shots && heroGame.shots[0]) || heroGame.cover) : '/assets/site/hero.webp';
+    var heroImg = SITE.heroImage || (heroGame ? ((heroGame.slug === 'deer' && '/assets/site/hero.webp') || (heroGame.shots && heroGame.shots[0]) || heroGame.cover) : '/assets/site/hero.webp');
     var feat = list.filter(function (g) { return g.badge; });
     var rest = list.filter(function (g) { return !g.badge; });
     var heroBadge = heroGame && heroGame.badge ? '<span class="badge b-' + heroGame.badge + ' static" style="animation:rise .7s ease both">' + ico(heroGame.badge) + BADGE_TEXT[heroGame.badge] + ' · ' + esc(shortName(heroGame.name)) + '</span>' :
