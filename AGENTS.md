@@ -27,6 +27,8 @@
 - Unicorn Simulator Family (`com.free.simulator.game.unicorn.family.sim.magic.horse.world.adventure`) Privacy Policy: `https://haenphi.com/unicorn-simulator-family/privacy-policy/`
 - Unicorn Christmas Simulator (`xmas.unicorn.christmas.simulator.family.happynewyear.santa`) Privacy Policy: `https://haenphi.com/unicorn-christmas-simulator/privacy-policy/`
 - Halloween Horse Simulator (`halloween.horse.simulator.free.sim.games.kids`) Privacy Policy: `https://haenphi.com/halloween-horse-simulator/privacy-policy/`
+- Stick Fighting Online: Stickman Battle (`stick.fighting.online.stickman.battle.multicraft`) Privacy Policy: `https://haenphi.com/stick-fighting-online/privacy-policy/`
+  Standalone bilingual (EN/RU) HTML. Source of truth: `Play_Readiness/privacy-policy/index.html` in the StickamFighitng Unity project; update there and copy here.
 - app-ads.txt: `https://mikhaisuvorovkz.github.io/app-ads.txt`
 - Google Play: `https://play.google.com/store/apps/details?id=magic.horse.simulator.free.sim.games.kids`
 
