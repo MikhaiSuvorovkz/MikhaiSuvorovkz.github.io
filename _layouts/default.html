@@ -14,17 +14,29 @@
         <span>Simulator Games</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
+        <a href="/" data-home>Home</a>
         <a href="/app-ads.txt">app-ads.txt</a>
       </nav>
     </header>
     <main class="policy-main">
+      {%- if page.langs %}
+      {%- assign names = "en:English,ru:Русский,es:Español,pt:Português,fr:Français,tr:Türkçe,id:Bahasa Indonesia" | split: "," %}
+      <nav class="policy-langs">
+        {%- for code in page.langs %}{% for n in names %}{% assign pair = n | split: ":" %}{% if pair[0] == code %}
+        <a href="#{{ code }}" lang="{{ code }}">{{ pair[1] }}</a>
+        {%- endif %}{% endfor %}{% endfor %}
+      </nav>
+      {%- endif %}
       {{ content }}
     </main>
     <footer class="site-footer">
       <span>Simulator Games</span>
-      <a href="/">Home</a>
+      <a href="/" data-home>Home</a>
       <a href="/app-ads.txt">app-ads.txt</a>
     </footer>
+    {%- if page.langs %}
+    <script>window.HOME_LABELS = { en: 'Home', ru: 'Главная', es: 'Inicio', pt: 'Início', fr: 'Accueil', tr: 'Ana sayfa', id: 'Beranda' };</script>
+    <script src="/assets/site/lang-switch.js"></script>
+    {%- endif %}
   </body>
 </html>

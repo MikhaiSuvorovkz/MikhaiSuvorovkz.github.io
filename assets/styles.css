@@ -387,7 +387,29 @@ button {
   padding: 120px clamp(20px, 6vw, 80px) 72px;
 }
 
+.policy-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.policy-main .policy-langs a {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.policy-main .policy-langs a[aria-current] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+
 .policy-main h1 {
+  hyphens: auto;
+  overflow-wrap: break-word;
   margin: 0;
   font-size: clamp(40px, 6vw, 72px);
   line-height: 0.98;
@@ -426,10 +448,12 @@ button {
 }
 
 .policy-main a {
+  overflow-wrap: anywhere;
   color: var(--forest);
 }
 
 .policy-main code {
+  overflow-wrap: anywhere;
   padding: 0.12em 0.35em;
   border-radius: 6px;
   background: rgba(36, 75, 52, 0.08);
