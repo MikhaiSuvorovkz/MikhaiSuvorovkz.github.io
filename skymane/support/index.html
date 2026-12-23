@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skymane: Horse &amp; Pegasus Sim — Support / Поддержка</title>
+<meta name="description" content="Support for the game Skymane: Horse &amp; Pegasus Sim: write to us, restore purchases, common questions / Поддержка игры «Skymane: Лошадь и Пегас»: написать нам, восстановить покупки, частые вопросы">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { --bg: #f7f5f0; --card: #ffffff; --text: #24221f; --muted: #6b665e; --accent: #2f6f8f; --line: #e3ded4; --ok: #2e7d4f; --err: #b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171a1c; --card: #202427; --text: #e8e6e1; --muted: #a29d94; --accent: #7cc0e0; --line: #33393d; --ok: #7fd1a0; --err: #f2b8b5; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  nav a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); text-decoration: none; background: var(--card); }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 20px; margin-bottom: 32px; }
+  h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  form { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 15px; }
+  label span { font-weight: 400; color: var(--muted); font-size: 14px; }
+  input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  textarea { resize: vertical; min-height: 120px; }
+  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+  button { align-self: flex-start; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .msg { margin: 0; font-weight: 600; }
+  .msg.ok { color: var(--ok); }
+  .msg.err { color: var(--err); }
+  .small { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#ru" lang="ru">Русский</a><a href="#en" lang="en">English</a></nav>
+
+<article id="ru" lang="ru">
+<h1>Поддержка игры «Skymane: Лошадь и Пегас» («Skymane: Horse &amp; Pegasus Sim»)</h1>
+<p class="lead">Нашли ошибку, пропала покупка или есть идея? Напишите нам, мы читаем каждое сообщение и обычно отвечаем в течение одного-двух дней.</p>
+
+<h2>Написать нам</h2>
+<form class="support-form" data-lang="ru" novalidate>
+  <label>Ваше имя <span>(необязательно)</span><input name="name" autocomplete="name" maxlength="120"></label>
+  <label>Почта для ответа<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+  <label>Устройство и версия iOS или Android <span>(необязательно, например «iPad Air, iOS 26»)</span><input name="device" maxlength="120"></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+  <label>Сообщение<textarea name="message" rows="6" maxlength="2800" required></textarea></label>
+  <p class="msg" role="status" hidden></p>
+  <button type="submit">Отправить</button>
+</form>
+<p>Или напишите на почту: <a href="mailto:unimixstudio@gmail.com?subject=Skymane">unimixstudio@gmail.com</a>.</p>
+<p class="small">Почту и сообщение мы используем только для ответа вам. Подробнее в <a href="/skymane/ios-privacy-policy/#ru">политике конфиденциальности</a>. Если вам меньше 13 лет, попросите написать нам родителя или взрослого.</p>
+
+<h2>Частые вопросы</h2>
+<ul>
+  <li><strong>Как восстановить покупки?</strong> Откройте магазин в игре и нажмите кнопку восстановления покупок. На устройстве должен быть тот же Apple ID (или аккаунт Google), с которого вы покупали. Восстанавливаются разовые покупки: «Отключить межстраничную рекламу» и «Набор новичка». Монеты и другие расходуемые товары восстановить нельзя.</li>
+  <li><strong>Пропал прогресс.</strong> Прогресс хранится на устройстве. Если игру удалить, он удаляется вместе с ней. Напишите нам, что случилось, и мы постараемся помочь.</li>
+  <li><strong>Деньги списались, а покупка не пришла.</strong> Перезапустите игру с интернетом и нажмите в магазине кнопку восстановления покупок. Если не помогло, напишите нам дату покупки и что купили. Вернуть деньги за покупку в App Store можно через <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+  <li><strong>Как удалить мои данные?</strong> Напишите нам с темой «Skymane: удаление данных», мы ответим в течение 30 дней. Что игра собирает, описано в <a href="/skymane/ios-privacy-policy/#ru">политике для iPhone и iPad</a> и <a href="/skymane/privacy-policy/">политике для Android</a>.</li>
+</ul>
+</article>
+
+<article id="en" lang="en">
+<h1>Skymane: Horse &amp; Pegasus Sim — Support</h1>
+<p class="lead">Found a bug, lost a purchase or have an idea? Write to us. We read every message and usually reply within a day or two.</p>
+
+<h2>Write to us</h2>
+<form class="support-form" data-lang="en" novalidate>
+  <label>Your name <span>(optional)</span><input name="name" autocomplete="name" maxlength="120"></label>
+  <label>Email for our reply<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+  <label>Device and iOS or Android version <span>(optional, e.g. “iPad Air, iOS 26”)</span><input name="device" maxlength="120"></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+  <label>Message<textarea name="message" rows="6" maxlength="2800" required></textarea></label>
+  <p class="msg" role="status" hidden></p>
+  <button type="submit">Send</button>
+</form>
+<p>Or email us: <a href="mailto:unimixstudio@gmail.com?subject=Skymane">unimixstudio@gmail.com</a>.</p>
+<p class="small">We use your email and message only to reply to you. See the <a href="/skymane/ios-privacy-policy/#en">privacy policy</a>. If you are under 13, please ask a parent or another adult to write to us.</p>
+
+<h2>Common questions</h2>
+<ul>
+  <li><strong>How do I restore purchases?</strong> Open the shop in the game and tap the restore purchases button. The device must be signed in to the same Apple Account (or Google account) you bought with. One-time purchases are restored: “Remove interstitial ads” and the “Starter pack”. Coins and other consumable items cannot be restored.</li>
+  <li><strong>My progress is gone.</strong> Progress is saved on your device and is deleted together with the game. Tell us what happened and we will try to help.</li>
+  <li><strong>I was charged but did not get the item.</strong> Restart the game with an internet connection and tap the restore purchases button in the shop. If that does not help, write to us with the date and what you bought. For a refund of an App Store purchase, use <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+  <li><strong>How do I delete my data?</strong> Write to us with the subject “Skymane: data deletion”; we will reply within 30 days. What the game collects is described in the <a href="/skymane/ios-privacy-policy/#en">iPhone and iPad policy</a> and the <a href="/skymane/privacy-policy/">Android policy</a>.</li>
+</ul>
+</article>
+</main>
+<script>
+(function () {
+  var API = '/client-api/site/contact';
+  var MAIL = 'unimixstudio@gmail.com';
+  var T = {
+    ru: { need: 'Укажите почту для ответа и напишите сообщение.', sending: 'Отправляем…', ok: 'Спасибо! Сообщение отправлено, мы ответим вам на почту.', busy: 'Слишком много сообщений подряд. Попробуйте позже или напишите на почту.', mail: 'Открылась ваша почта с готовым письмом. Осталось нажать «Отправить».', device: 'Устройство' },
+    en: { need: 'Please enter your email and write a message.', sending: 'Sending…', ok: 'Thank you! Your message has been sent. We will reply by email.', busy: 'Too many messages in a row. Please try again later or email us.', mail: 'Your mail app has opened with the message. Just press “Send”.', device: 'Device' }
+  };
+  function show(el, text, cls) { el.textContent = text; el.className = 'msg ' + (cls || ''); el.hidden = false; }
+  Array.prototype.forEach.call(document.querySelectorAll('.support-form'), function (form) {
+    var lang = form.getAttribute('data-lang') || 'en';
+    var t = T[lang] || T.en;
+    var out = form.querySelector('.msg');
+    var btn = form.querySelector('button[type=submit]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = function (n) { var f = form.elements[n]; return f ? String(f.value || '').trim() : ''; };
+      var email = val('email'), text = val('message'), device = val('device');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !text) { show(out, t.need, 'err'); return; }
+      var message = '[Skymane] ' + text + (device ? '\n\n' + t.device + ': ' + device : '');
+      var data = { name: val('name'), email: email, message: message, website: val('website'), lang: lang, page: location.pathname };
+      var viaMail = function () {
+        location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Skymane: ' + (data.name || email)) + '&body=' + encodeURIComponent(message + '\n\n' + (data.name ? data.name + '\n' : '') + email);
+        show(out, t.mail, 'ok'); btn.disabled = false;
+      };
+      if (!window.fetch) return viaMail();
+      btn.disabled = true; show(out, t.sending);
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit' })
+        .then(function (r) {
+          if (r.ok) { show(out, t.ok, 'ok'); form.reset(); btn.disabled = false; return; }
+          if (r.status === 400) { show(out, t.need, 'err'); btn.disabled = false; return; }
+          if (r.status === 429) { show(out, t.busy, 'err'); btn.disabled = false; return; }
+          viaMail();
+        }, viaMail);
+    });
+  });
+})();
+</script>
+</body>
+</html>
