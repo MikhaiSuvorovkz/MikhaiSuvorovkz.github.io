@@ -73,6 +73,18 @@
      "why": "Спокойни гори, слънчеви плажове и семейство за отглеждане.",
      "note": "Току-що излезе",
      "news": ""
+    },
+    "tr": {
+     "description": "Vahşi bir geyik gibi yaşa, ormanları ve sahilleri keşfet, görevleri tamamla ve kendi aileni kur.",
+     "why": "Sakin ormanlar, güneşli sahiller ve büyütülecek bir aile.",
+     "note": "Yeni çıktı",
+     "news": ""
+    },
+    "id": {
+     "description": "Hiduplah sebagai rusa liar, jelajahi hutan dan pantai, selesaikan misi, dan bangun keluargamu sendiri.",
+     "why": "Hutan yang tenang, pantai yang cerah, dan keluarga untuk dibesarkan.",
+     "note": "Baru dirilis",
+     "news": ""
     }
    }
   },
@@ -147,6 +159,18 @@
      "why": "Сюжетно приключение с коне, пегаси и полети над долината.",
      "note": "Току-що излезе",
      "news": ""
+    },
+    "tr": {
+     "description": "Cesur bir vahşi at ol, fırtınanın vurduğu vadinin insanlarını kurtar, köylerini yeniden kur ve bir gün kendi Pegasusunla uç. 8 bölümde 100 görev.",
+     "why": "Atlar, pegasuslar ve vadinin üzerinde uçuşlarla dolu hikâyeli bir macera.",
+     "note": "Yeni çıktı",
+     "news": ""
+    },
+    "id": {
+     "description": "Jadilah kuda liar yang pemberani, selamatkan warga lembah yang dilanda badai, bangun kembali desa mereka, dan suatu hari terbanglah dengan Pegasusmu sendiri. 100 misi dalam 8 bab.",
+     "why": "Petualangan penuh cerita dengan kuda, pegasus, dan penerbangan di atas lembah.",
+     "note": "Baru dirilis",
+     "news": ""
     }
    }
   },
@@ -220,6 +244,18 @@
      "why": "Води своята глутница през заснежени гори.",
      "note": "Най-играната тази седмица",
      "news": ""
+    },
+    "tr": {
+     "description": "Karlı ormanlarda yolculuk et ve kurt sürüsüne önderlik et.",
+     "why": "Karlı ormanlarda kendi sürüne liderlik et.",
+     "note": "Bu hafta en çok oynanan",
+     "news": ""
+    },
+    "id": {
+     "description": "Jelajahi hutan bersalju dan pimpin kawanan serigala bersama-sama.",
+     "why": "Pimpin kawananmu sendiri melintasi hutan bersalju.",
+     "note": "Paling banyak dimainkan minggu ini",
+     "news": ""
     }
    }
   },
@@ -292,6 +328,18 @@
     "bg": {
      "description": "Изследвай див отворен свят, отглеждай мечета, изпълнявай мисии и стани най-силната мечка.",
      "why": "Отгледай мечета и стани най-силната мечка в гората.",
+     "note": "",
+     "news": ""
+    },
+    "tr": {
+     "description": "Vahşi bir açık dünyayı keşfet, ayı yavrularını büyüt, görevleri tamamla ve en güçlü ayı ol.",
+     "why": "Yavrularını büyüt ve ormanın en güçlü ayısı ol.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Jelajahi dunia terbuka yang liar, besarkan anak-anak beruang, selesaikan misi, dan jadilah beruang terkuat.",
+     "why": "Besarkan anak-anakmu dan jadilah beruang terkuat di hutan.",
      "note": "",
      "news": ""
     }
@@ -368,6 +416,18 @@
      "why": "Високи планини, мисии и семейство снежни леопарди.",
      "note": "",
      "news": ""
+    },
+    "tr": {
+     "description": "Bir kar leoparı ailesi büyüt, dağları keşfet, görevleri tamamla ve hayatta kal.",
+     "why": "Yüksek dağlar, görevler ve bir kar leoparı ailesi.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Besarkan keluarga macan tutul salju, jelajahi pegunungan, selesaikan misi, dan bertahan hidup.",
+     "why": "Pegunungan tinggi, misi, dan keluarga macan tutul salju.",
+     "note": "",
+     "news": ""
     }
    }
   },
@@ -442,6 +502,18 @@
      "why": "Събери стадо и отгледай жребчета в цветен отворен свят.",
      "note": "",
      "news": ""
+    },
+    "tr": {
+     "description": "Vahşi at aileni kur, tayları büyüt, ormanda hayatta kal ve rengârenk açık dünyayı keşfet.",
+     "why": "Bir sürü topla ve rengârenk bir açık dünyada tayları büyüt.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Bangun keluarga kuda liarmu, besarkan anak-anak kuda, bertahan hidup di hutan, dan jelajahi alam terbuka yang cerah.",
+     "why": "Kumpulkan kawanan dan besarkan anak-anak kuda di dunia terbuka yang cerah.",
+     "note": "",
+     "news": ""
     }
    }
   },
@@ -514,6 +586,18 @@
      "why": "Златни есенни гори и семейство лисици, което да пазиш.",
      "note": "",
      "news": ""
+    },
+    "tr": {
+     "description": "Sonbahar ormanlarını keşfet ve vahşi doğada bir tilki ailesi büyüt.",
+     "why": "Altın sarısı sonbahar ormanları ve korunacak bir tilki ailesi.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Jelajahi hutan musim gugur dan besarkan keluarga rubah di alam liar.",
+     "why": "Hutan musim gugur keemasan dan keluarga rubah yang harus dilindungi.",
+     "note": "",
+     "news": ""
     }
    }
   },
@@ -581,6 +665,18 @@
     "bg": {
      "description": "Води семейство тигри през заснежени гори и планинска светлина.",
      "why": "Семейство тигри сред заснежени гори и планини.",
+     "note": "",
+     "news": ""
+    },
+    "tr": {
+     "description": "Bir kaplan ailesine karlı ormanlarda ve dağ ışığında yol göster.",
+     "why": "Karlı ormanlar ve dağlar arasında bir kaplan ailesi.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Pandu keluarga harimau melintasi hutan bersalju dan cahaya pegunungan.",
+     "why": "Keluarga harimau di antara hutan bersalju dan pegunungan.",
      "note": "",
      "news": ""
     }
@@ -657,6 +753,18 @@
      "why": "Джунгла под луната и семейство пантери, което да пазиш.",
      "note": "",
      "news": ""
+    },
+    "tr": {
+     "description": "Ay ışığındaki cangıl yollarında dolaş ve bir panter ailesini koru.",
+     "why": "Ay ışığında cangıl ve korunacak bir panter ailesi.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Susuri jalan setapak rimba di bawah sinar bulan dan lindungi keluarga macan kumbang.",
+     "why": "Rimba di bawah sinar bulan dan keluarga macan kumbang yang harus dilindungi.",
+     "note": "",
+     "news": ""
     }
    }
   },
@@ -724,6 +832,18 @@
     "bg": {
      "description": "Неонов куб се носи по път в ритъма на музиката. Избягвай, скачай и сменяй цвета си в девет оригинални парчета, в режим Нормален или Труден.",
      "why": "Ритъм-раннър под звуците на девет оригинални парчета.",
+     "note": "",
+     "news": ""
+    },
+    "tr": {
+     "description": "Neon bir küp, müziğe göre çizilmiş bir yolda ilerliyor. Dokuz özgün parçada kaç, zıpla ve renk değiştir; Normal veya Zor modda.",
+     "why": "Dokuz özgün parçanın ritminde bir koşu oyunu.",
+     "note": "",
+     "news": ""
+    },
+    "id": {
+     "description": "Kubus neon melaju di jalan yang mengikuti irama musik. Menghindar, melompat, dan ganti warna di sembilan lagu orisinal, dalam mode Normal atau Sulit.",
+     "why": "Game lari berirama dengan sembilan lagu orisinal.",
      "note": "",
      "news": ""
     }

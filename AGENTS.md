@@ -71,12 +71,18 @@
   `404.html`. Все они на layout `_layouts/site.html`, разметку рисует `assets/site/site.js`.
 - Каталог игр: `_data/games.json` (формат согласован с админкой: slug, name, order, visible, badge
   hot/update/new/null, icon, cover, shots, stores{googlePlay,appStore,ruStore,appGallery,amazon,web},
-  privacyUrl, texts{en,ru,es,pt,fr,de,it,bg:{description,why,note,news}}). Публикуется как `/games.json`.
+  privacyUrl, texts{en,ru,es,pt,fr,id,tr,de,it,bg:{description,why,note,news}}). Публикуется как `/games.json`.
   С 2026-12-06 сайт берёт каталог из админки: `_data/site.json` → `catalogApi` = `/client-api/site/games`.
   Сначала показывается встроенная копия из `_data/games.json`, потом её подменяет свежая из админки.
   Страницы `/<slug>/` статичные: при новом slug в админке нужна папка `<slug>/index.html`.
-- Тексты интерфейса на 8 языках: `_data/i18n.json`; язык: `?lang=`, потом выбор пользователя, потом
+- Тексты интерфейса на 10 языках: `_data/i18n.json`; язык: `?lang=`, потом выбор пользователя, потом
   язык браузера, иначе EN. Нет перевода → EN.
+- Турецкого и индонезийского в админке пока нет: их тексты игр сайт берёт из `_data/games.json`, пока
+  английский текст в админке совпадает с английским там же (`builtInText` в `site.js`), иначе показывает EN.
+- Политики и `/skymane/support/` на языках игры (en, ru, es, pt, fr, tr, id): каждый язык — свой
+  `<article id="xx" lang="xx">`, показывает нужный `assets/site/lang-switch.js` (`#xx`, `?lang=`, выбор на сайте,
+  язык браузера, иначе EN). Меняется смысл политики — править все языки и дату в каждом.
+  Только EN/RU: Cyberbeat и Stick Fighting Online, их страницы копируются из Unity-проектов.
 - Контакты и соцсети: `_data/site.json` (пустая ссылка соцсети не показывается).
 - С 2026-12-06 оформление, тексты, контакты/соцсети и ссылки внизу сайта Ксения меняет в админке
   (раздел «Сайт haenphi.com»). Сайт берёт опубликованные настройки из `settingsApi`
