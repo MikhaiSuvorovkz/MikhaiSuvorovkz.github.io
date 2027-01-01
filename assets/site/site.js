@@ -9,6 +9,7 @@
   var SET = null; /* settings published in the admin («Сайт»), see applySettings */
   try { SET = JSON.parse(localStorage.getItem('hp-set') || 'null'); } catch (e) {}
   var catalog = HP.catalog || { games: [] };
+  var BUILT_IN = catalog.games || [];
   var lang = pickLang();
   var app = document.getElementById('app');
   var modalEl = null, lastFocus = null;
@@ -99,9 +100,17 @@
 
   function t(key) { return (UI[lang] && UI[lang][key]) || UI.en[key] || ''; }
   function gt(g, field) {
-    var tx = g.texts || {};
-    return (tx[lang] && tx[lang][field]) || (tx.en && tx.en[field]) || '';
+    var tx = g.texts || {}, en = (tx.en && tx.en[field]) || '';
+    return (tx[lang] && tx[lang][field]) || builtInText(g.slug, field, en) || en;
   }
+  /* The admin does not send some languages (tr, id): take the translation from _data/games.json,
+     but only while the English text it was made from is still the same. */
+  function builtInText(slug, field, en) {
+    var tx = (BUILT_IN.filter(function (b) { return b.slug === slug; })[0] || {}).texts || {};
+    return (en && tx.en && tx.en[field] === en && tx[lang] && tx[lang][field]) || '';
+  }
+  /* Our policy pages open in the language of the site: /…/privacy-policy/#tr */
+  function policyUrl(u) { return /^\/[^#]*$/.test(u || '') ? u + '#' + lang : u; }
   function pickLang() {
     var q = new URLSearchParams(location.search).get('lang');
     if (q && CODES.indexOf(q) >= 0) return q;
@@ -308,7 +317,7 @@
       '<section class="gpage"><div class="wrap">' +
       '<div class="card"><h2 class="h-font">' + esc(t('whyTitle')) + '</h2><p class="muted">' + esc(gt(g, 'why')) + '</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:10px">' + storesHtml(g, true) + '</div>' +
-      '<p class="small">' + esc(t('storesNote')) + ' <a href="' + esc(g.privacyUrl) + '" style="font-weight:700">' + esc(t('policy')) + '</a></p>' +
+      '<p class="small">' + esc(t('storesNote')) + ' <a href="' + esc(policyUrl(g.privacyUrl)) + '" style="font-weight:700">' + esc(t('policy')) + '</a></p>' +
       '<div class="linkrow">' + ico('link', ' style="color:#1F5C45"') + '<a href="/' + esc(g.slug) + '/">' + esc(url) + '</a><button type="button" class="copybtn" data-copy="https://' + esc(url) + '">' + esc(t('copyLink')) + '</button></div></div>' +
       (news ? '<div class="card"><h2 class="h-font">' + esc(t('newsTitle')) + '</h2><p class="muted">' + esc(news) + '</p></div>' : '') +
       (shots ? '<div class="card"><h2 class="h-font">' + esc(t('screens')) + '</h2><div class="shots">' + shots + '</div></div>' : '') +
@@ -317,9 +326,9 @@
 
   function renderPrivacy() {
     var items = games().map(function (g) {
-      return '<a class="store" href="' + esc(g.privacyUrl) + '"><img src="' + esc(g.icon) + '" alt="" width="28" height="28" style="border-radius:8px">' + esc(g.name) + '</a>';
+      return '<a class="store" href="' + esc(policyUrl(g.privacyUrl)) + '"><img src="' + esc(g.icon) + '" alt="" width="28" height="28" style="border-radius:8px">' + esc(g.name) + '</a>';
     }).join('');
-    items += '<a class="store" href="/unimix-studio/privacy-policy/">UNIMIX STUDIO</a>';
+    items += '<a class="store" href="' + policyUrl('/unimix-studio/privacy-policy/') + '">UNIMIX STUDIO</a>';
     app.innerHTML = '<section class="ghero" id="top"><div class="hero-shade"></div>' + headerHtml() +
       '<div class="wrap ghero-body"><h1 class="h-font">' + esc(t('privacy')) + '</h1></div></section>' +
       '<section class="gpage"><div class="wrap"><div class="card"><div style="display:flex;flex-wrap:wrap;gap:10px">' + items + '</div></div></div></section>' + contactsHtml();
@@ -489,7 +498,7 @@
       '<div data-pane="about"' + (tab === 'about' ? '' : ' hidden') + ' style="display:flex;flex-direction:column;gap:12px"><p class="muted">' + esc(gt(g, 'description')) + '</p><p style="font-weight:700">' + esc(t('whyTitle')) + '</p><p class="muted">' + esc(gt(g, 'why')) + '</p></div>' +
       (news ? '<div data-pane="news"' + (tab === 'news' ? '' : ' hidden') + ' style="display:flex;flex-direction:column;gap:12px"><p style="font-weight:700">' + esc(t('newsTitle')) + '</p><p class="muted">' + esc(news) + '</p></div>' : '') +
       '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">' + storesHtml(g, true) + '</div>' +
-      '<p class="small">' + esc(t('storesNote')) + ' <a href="' + esc(g.privacyUrl) + '" style="font-weight:700">' + esc(t('policy')) + '</a></p>' +
+      '<p class="small">' + esc(t('storesNote')) + ' <a href="' + esc(policyUrl(g.privacyUrl)) + '" style="font-weight:700">' + esc(t('policy')) + '</a></p>' +
       '<div class="linkrow">' + ico('link', ' style="color:#1F5C45"') + '<a href="/' + esc(g.slug) + '/' + langQs() + '" title="' + esc(t('gamePage')) + '">' + esc(url) + '</a><button type="button" class="copybtn" data-copy="https://' + esc(url) + '">' + esc(t('copyLink')) + '</button></div>' +
       '</div>';
     openModal(html, g.name);
